@@ -2076,35 +2076,63 @@ class SpotiGuessApp {
 
   async fetchArtistTracks(artist) {
     const candidates = [];
+    const pushAppleTrack = (item) => {
+      if (!item.previewUrl || !item.trackName) return;
+      const track = {
+        id: `artist_${item.trackId}`,
+        title: item.trackName,
+        artist: item.artistName,
+        year: item.releaseDate ? String(new Date(item.releaseDate).getFullYear()) : '',
+        previewUrl: item.previewUrl,
+        artworkUrl: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : item.artworkUrl60,
+        isDynamic: true
+      };
+      candidates.push(track);
+      this.audioEngine.cache.set(track.id, { ...track });
+    };
     try {
-      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(artist)}&entity=song&limit=50&country=IT`;
+      // Prima risolvi il VERO artista Apple (artistId): la ricerca per nome
+      // mescola omonimi stranieri (es. un altro "Tony Boy" americano del 2008).
+      const artistUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(artist)}&entity=musicArtist&limit=10&country=IT`;
       const ctrl = new AbortController();
       const timeout = setTimeout(() => ctrl.abort(), 5000);
-      const res = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(timeout);
-      if (res.ok) {
-        const data = await res.json();
-        (data.results || []).forEach(item => {
-          if (!item.previewUrl || !item.trackName || !isArtistMatchGlobal(artist, item.artistName)) return;
-          const track = {
-            id: `artist_${item.trackId}`,
-            title: item.trackName,
-            artist: item.artistName,
-            year: item.releaseDate ? String(new Date(item.releaseDate).getFullYear()) : '',
-            previewUrl: item.previewUrl,
-            artworkUrl: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : item.artworkUrl60,
-            isDynamic: true
-          };
-          candidates.push(track);
-          this.audioEngine.cache.set(track.id, { ...track });
-        });
+      const artistRes = await fetch(artistUrl, { signal: ctrl.signal });
+      let artistId = null;
+      if (artistRes.ok) {
+        const artistData = await artistRes.json();
+        const exact = (artistData.results || []).filter(r =>
+          (r.artistName || '').toLowerCase() === artist.toLowerCase() && r.artistId);
+        const chosen = exact.find(r => r.primaryGenreName) || exact[0];
+        if (chosen) artistId = chosen.artistId;
       }
+      if (artistId) {
+        const lookupUrl = `https://itunes.apple.com/lookup?id=${artistId}&entity=song&limit=200&country=IT`;
+        const res = await fetch(lookupUrl, { signal: ctrl.signal });
+        if (res.ok) {
+          const data = await res.json();
+          (data.results || [])
+            .filter(item => item.wrapperType === 'track')
+            .forEach(pushAppleTrack);
+        }
+      } else {
+        // Riserva: ricerca per nome, solo se l'artista non si risolve.
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(artist)}&entity=song&limit=50&country=IT`;
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (res.ok) {
+          const data = await res.json();
+          (data.results || [])
+            .filter(item => isArtistMatchGlobal(artist, item.artistName))
+            .forEach(pushAppleTrack);
+        }
+      }
+      clearTimeout(timeout);
     } catch (e) {}
 
     if (Core.uniqueTracks(candidates).length < TOTAL_SONGS_PER_GAME) {
       try {
         const dz = await fetchDeezerSearchList(artist, 25);
-        dz.filter(item => item.previewUrl && isArtistMatchGlobal(artist, item.artist)).forEach(item => {
+        dz.filter(item => item.previewUrl && isArtistMatchGlobal(artist, item.artist)
+          && (!item.year || Number(item.year) >= 2015)).forEach(item => {
           candidates.push({ ...item, id: `artist_${item.id}` });
         });
       } catch (e) {}
