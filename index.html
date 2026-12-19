@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261219-14">
+  <link rel="stylesheet" href="style.css?v=20261219-15">
 </head>
 <body>
 
@@ -548,6 +548,17 @@
     </section>
 
     <!-- ==================== MODAL OVERLAY: PASS & PLAY ==================== -->
+    <div id="modal-first-name" class="modal-overlay hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-sheet-card">
+        <h2 class="modal-turn-title">Come ti chiami?</h2>
+        <p class="modal-turn-caption">È il nome che vedranno gli amici nelle sfide e nelle classifiche. Puoi cambiarlo quando vuoi in Profilo.</p>
+        <input type="text" id="first-name-input" class="custom-text-input" maxlength="24" placeholder="Il tuo nome" autocomplete="name" />
+        <button type="button" id="btn-first-name-save" class="btn-primary-action">Inizia a giocare</button>
+        <button type="button" id="btn-first-name-skip" class="btn-secondary-action">Salta per ora</button>
+      </div>
+    </div>
+
     <div id="modal-pass-play" class="modal-overlay hidden">
       <div class="modal-backdrop"></div>
       <div class="modal-sheet-card">
@@ -620,9 +631,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="game-core.js?v=20261219-14"></script>
-  <script src="artist-catalog.js?v=20261219-14"></script>
-  <script src="backend.js?v=20261219-14"></script>
-  <script src="app.js?v=20261219-14"></script>
+  <script src="game-core.js?v=20261219-15"></script>
+  <script src="artist-catalog.js?v=20261219-15"></script>
+  <script src="backend.js?v=20261219-15"></script>
+  <script src="app.js?v=20261219-15"></script>
 </body>
 </html>

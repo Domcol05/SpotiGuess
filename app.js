@@ -912,6 +912,7 @@ class SpotiGuessApp {
     this.renderCategories();
     this.refreshDailyCard();
     this.renderProfile();
+    this.maybeAskFirstName();
     this.renderLeaderboard();
     this.registerServiceWorker();
     if (window.SGBackend) window.SGBackend.ready();
@@ -988,6 +989,10 @@ class SpotiGuessApp {
       leaderboardBody: document.getElementById('leaderboard-body'),
       profileAvatar: document.getElementById('profile-avatar'),
       profileNameInput: document.getElementById('profile-name-input'),
+      modalFirstName: document.getElementById('modal-first-name'),
+      firstNameInput: document.getElementById('first-name-input'),
+      btnFirstNameSave: document.getElementById('btn-first-name-save'),
+      btnFirstNameSkip: document.getElementById('btn-first-name-skip'),
       profileStatsGrid: document.getElementById('profile-stats-grid'),
       profileStrongestArtist: document.getElementById('profile-strongest-artist'),
       btnResetPlayedHistory: document.getElementById('btn-reset-played-history'),
@@ -1432,6 +1437,28 @@ class SpotiGuessApp {
       this.dom.btnDailyGame.textContent = 'Gioca oggi';
       this.dom.btnDailyShareHome.classList.add('hidden');
     }
+  }
+
+  maybeAskFirstName() {
+    if ((this.profile.name || '').trim()) return;
+    if (localStorage.getItem('spotiguess_name_skipped_v1')) return;
+    if (!this.dom.modalFirstName) return;
+    this.dom.modalFirstName.classList.remove('hidden');
+    const save = () => {
+      const name = (this.dom.firstNameInput.value || '').trim().slice(0, 24);
+      if (!name) { this.dom.firstNameInput.focus(); return; }
+      this.profile.name = name;
+      this.saveJSON(STORAGE_KEYS.profile, this.profile);
+      this.dom.modalFirstName.classList.add('hidden');
+      this.renderProfile();
+      if (window.SGBackend) window.SGBackend.ready();
+    };
+    this.dom.btnFirstNameSave.addEventListener('click', save);
+    this.dom.firstNameInput.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    this.dom.btnFirstNameSkip.addEventListener('click', () => {
+      localStorage.setItem('spotiguess_name_skipped_v1', '1');
+      this.dom.modalFirstName.classList.add('hidden');
+    });
   }
 
   renderProfileAvatar() {
@@ -3368,6 +3395,7 @@ class SpotiGuessApp {
     this.saveJSON(STORAGE_KEYS.leaderboard, this.leaderboard);
     this.refreshDailyCard();
     this.renderProfile();
+    this.maybeAskFirstName();
     this.renderLeaderboard();
   }
 
