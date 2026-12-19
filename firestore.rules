@@ -1,0 +1,98 @@
+rules_version = '2';
+
+// SpotiGuess backend (Firebase Spark)
+// - Login anonimo: ogni telefono ha un uid stabile.
+// - Profili: ognuno scrive solo il proprio, tutti leggono nome/avatar per classifiche.
+// - Risultati: ognuno crea solo i propri, immutabili, limiti di sanità sui punti.
+// - Sfide asincrone: chi crea fissa canzoni/categoria; chi accetta aggiunge SOLO
+//   la propria partecipazione in challenges/{id}/entries/{uid}, una sola volta.
+// - Stanze realtime: struttura pronta, partecipanti scrivono solo la propria
+//   presenza/risposte; lo stato di gara lo aggiorna l'host.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function validScore(score, total) {
+      return score is int && score >= 0 && score <= total * 120;
+    }
+
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 24;
+      allow delete: if false;
+    }
+
+    match /results/{resultId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.mode in ['solo', 'daily', 'artist', 'challenge']
+        && request.resource.data.total is int
+        && request.resource.data.total >= 1
+        && request.resource.data.total <= 10
+        && request.resource.data.guessed is int
+        && request.resource.data.guessed >= 0
+        && request.resource.data.guessed <= request.resource.data.total
+        && validScore(request.resource.data.score, request.resource.data.total)
+        && request.resource.data.playerName is string
+        && request.resource.data.playerName.size() <= 24;
+      allow update, delete: if false;
+    }
+
+    match /challenges/{challengeId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.songs is list
+        && request.resource.data.songs.size() >= 1
+        && request.resource.data.songs.size() <= 10
+        && request.resource.data.difficulty in ['easy', 'normal', 'hard']
+        && validScore(request.resource.data.creatorScore, request.resource.data.songs.size());
+      // La sfida è immutabile: canzoni e punteggio del creatore non si cambiano.
+      allow update, delete: if false;
+
+      match /entries/{uid} {
+        allow read: if signedIn();
+        allow create: if isSelf(uid)
+          && request.resource.data.uid == uid
+          && request.resource.data.total is int
+          && request.resource.data.total >= 1
+          && request.resource.data.total <= 10
+          && request.resource.data.guessed is int
+          && request.resource.data.guessed >= 0
+          && request.resource.data.guessed <= request.resource.data.total
+          && validScore(request.resource.data.score, request.resource.data.total)
+          && request.resource.data.playerName is string
+          && request.resource.data.playerName.size() <= 24;
+        allow update, delete: if false;
+      }
+    }
+
+    match /rooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.hostUid == request.auth.uid;
+      allow update: if signedIn()
+        && (resource.data.hostUid == request.auth.uid
+            || request.resource.data.diff(resource.data).affectedKeys()
+                 .hasOnly(['guestUid', 'guestName', 'guestReady', 'updatedAt']));
+      allow delete: if signedIn() && resource.data.hostUid == request.auth.uid;
+
+      match /answers/{answerId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

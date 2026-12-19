@@ -17,8 +17,11 @@ L'anno del brano è sempre visibile.
   Sfera Ebbasta, Rocco Hunt, Shiva, Kid Yugi e altri.
 - **1 vs 1 Locale** — 2 giocatori sullo stesso telefono, a turni alterni,
   con nomi, bonus serie, spareggio in caso di pareggio e rivincita.
-- **1 vs 1 Online (in arrivo)** — struttura predisposta: stesso turno e
-  stessa canzone, **chi scrive prima** la risposta giusta chiude il round.
+- **Sfida asincrona** — giochi 10 canzoni e mandi il link a un amico:
+  lui gioca le stesse canzoni quando vuole, chi fa più punti vince.
+  Mini-classifica se la mandi a più amici, rivincita con nuove canzoni.
+- **1 vs 1 Online realtime (in arrivo)** — stesso turno e stessa canzone,
+  **chi scrive prima** la risposta giusta chiude il round.
   Vedi [ONLINE.md](ONLINE.md).
 - **Playlist Spotify / personalizzata** — incolla un link pubblico Spotify
   o inserisci i brani a mano; giochi solo con quelli.
@@ -40,7 +43,8 @@ Sanremo per Anno. Le canzoni già uscite vengono evitate finché è possibile.
 Menu inferiore Liquid Glass: **Home · Classifiche · Profilo**.
 
 - Classifiche locali: personale, sfida giornaliera, 1v1 locale.
-- Classifiche online/globali predisposte, in arrivo con le stanze online.
+- Classifiche online vere (Firebase, login anonimo senza password):
+  globale, settimanale e giornaliera di oggi.
 - Profilo locale: nome giocatore, record, precisione, primo tentativo,
   serie giornaliera e artista più forte.
 
@@ -62,7 +66,9 @@ npm start   # server locale su http://localhost:3456
 npm test    # test della logica pura in game-core.js
 ```
 
-File principali: `index.html`, `style.css`, `app.js`, `game-core.js`
+File principali: `index.html`, `style.css`, `app.js`, `backend.js`
+(Firebase: login anonimo, risultati, sfide asincrone, classifiche),
+`game-core.js`
 (logica testabile: sfida giornaliera, anti-ripetizione, classifiche,
 macchina a stati online), `manifest.webmanifest`, `sw.js`.
 

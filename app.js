@@ -850,9 +850,12 @@ class SpotiGuessApp {
 
     // Stato di gioco
     this.gameMode = 'solo'; // 'solo' | 'duo'
-    this.duoType = 'local'; // 'local' | 'online' (online predisposto, backend da collegare)
+    this.duoType = 'local'; // 'local' | 'async' | 'online' (realtime in arrivo)
     this.difficulty = 'normal'; // 'easy' | 'normal' | 'hard'
-    this.gameKind = 'standard'; // 'standard' | 'daily' | 'artist'
+    this.gameKind = 'standard'; // 'standard' | 'daily' | 'artist' | 'challenge'
+    this.pendingChallenge = null; // sfida asincrona ricevuta via link ?sfida=ID
+    this.activeChallenge = null; // sfida asincrona in corso / appena giocata
+    this.creatingAsyncChallenge = false;
     this.dailyDateKey = null;
     this.dailyScored = false;
     this.selectedArtist = null;
@@ -909,6 +912,8 @@ class SpotiGuessApp {
     this.renderProfile();
     this.renderLeaderboard();
     this.registerServiceWorker();
+    if (window.SGBackend) window.SGBackend.ready();
+    this.checkChallengeInvite();
   }
 
   buildAllTracksList() {
@@ -956,6 +961,13 @@ class SpotiGuessApp {
       duoTypePanel: document.getElementById('duo-type-panel'),
       duoLocalBtn: document.getElementById('duo-local-btn'),
       duoOnlineBtn: document.getElementById('duo-online-btn'),
+      duoAsyncBtn: document.getElementById('duo-async-btn'),
+      duoAsyncSetup: document.getElementById('duo-async-setup'),
+      challengeInviteCard: document.getElementById('challenge-invite-card'),
+      challengeInviteTitle: document.getElementById('challenge-invite-title'),
+      challengeInviteText: document.getElementById('challenge-invite-text'),
+      btnChallengeAccept: document.getElementById('btn-challenge-accept'),
+      btnChallengeIgnore: document.getElementById('btn-challenge-ignore'),
       duoLocalSetup: document.getElementById('duo-local-setup'),
       duoOnlineSetup: document.getElementById('duo-online-setup'),
       playerANameInput: document.getElementById('player-a-name-input'),
@@ -1059,6 +1071,10 @@ class SpotiGuessApp {
       recapBoxTitle: document.getElementById('recap-box-title'),
       btnReplayLabel: document.getElementById('btn-replay-label'),
       btnShareResult: document.getElementById('btn-share-result'),
+      scoreHeroMax: document.getElementById('score-hero-max'),
+      btnChallengeFriend: document.getElementById('btn-challenge-friend'),
+      btnChallengeRematch: document.getElementById('btn-challenge-rematch'),
+      challengeResultBox: document.getElementById('challenge-result-box'),
       finalPtsPlayerA: document.getElementById('final-pts-player-a'),
       finalGuessedPlayerA: document.getElementById('final-guessed-player-a'),
       finalPtsPlayerB: document.getElementById('final-pts-player-b'),
@@ -1086,6 +1102,11 @@ class SpotiGuessApp {
     this.dom.modeDuoBtn.addEventListener('click', () => this.setGameMode('duo'));
     this.dom.duoLocalBtn.addEventListener('click', () => this.setDuoType('local'));
     this.dom.duoOnlineBtn.addEventListener('click', () => this.setDuoType('online'));
+    if (this.dom.duoAsyncBtn) this.dom.duoAsyncBtn.addEventListener('click', () => this.setDuoType('async'));
+    if (this.dom.btnChallengeAccept) this.dom.btnChallengeAccept.addEventListener('click', () => this.acceptChallengeInvite());
+    if (this.dom.btnChallengeIgnore) this.dom.btnChallengeIgnore.addEventListener('click', () => this.ignoreChallengeInvite());
+    if (this.dom.btnChallengeFriend) this.dom.btnChallengeFriend.addEventListener('click', () => this.createAsyncChallengeFromResult());
+    if (this.dom.btnChallengeRematch) this.dom.btnChallengeRematch.addEventListener('click', () => this.startChallengeRematch());
     this.dom.btnOnlineCreate.addEventListener('click', () => this.handleOnlineNotReady('create'));
     this.dom.btnOnlineJoin.addEventListener('click', () => this.handleOnlineNotReady('join'));
     document.querySelectorAll('.difficulty-btn').forEach(btn => {
@@ -1106,6 +1127,7 @@ class SpotiGuessApp {
     this.dom.profileNameInput.addEventListener('input', () => {
       this.profile.name = this.dom.profileNameInput.value.trim();
       this.saveJSON(STORAGE_KEYS.profile, this.profile);
+      if (window.SGBackend) window.SGBackend.ready();
       this.renderProfileAvatar();
     });
     this.dom.btnResetPlayedHistory.addEventListener('click', () => {
@@ -1212,8 +1234,11 @@ class SpotiGuessApp {
     });
 
     // Rigioca
-    this.dom.btnReplaySame.addEventListener('click', () => this.startNewGame());
-    this.dom.btnChangeCategory.addEventListener('click', () => { if (this.gameKind === 'daily') this.gameKind = 'standard'; this.navigateTo('selection'); });
+    this.dom.btnReplaySame.addEventListener('click', () => {
+      if (this.gameKind === 'challenge') { this.startChallengeRematch(); return; }
+      this.startNewGame();
+    });
+    this.dom.btnChangeCategory.addEventListener('click', () => { if (this.gameKind === 'daily' || this.gameKind === 'challenge') this.gameKind = 'standard'; this.activeChallenge = null; this.navigateTo('selection'); });
   }
 
   // ==========================================================================
@@ -1325,24 +1350,31 @@ class SpotiGuessApp {
 
   setDuoType(type) {
     this.duoType = type;
-    const local = type === 'local';
-    this.dom.duoLocalBtn.classList.toggle('selected', local);
-    this.dom.duoOnlineBtn.classList.toggle('selected', !local);
-    this.dom.duoLocalBtn.setAttribute('aria-checked', local);
-    this.dom.duoOnlineBtn.setAttribute('aria-checked', !local);
-    this.dom.duoLocalSetup.classList.toggle('hidden', !local);
-    this.dom.duoOnlineSetup.classList.toggle('hidden', local);
-    this.dom.modeCaptionText.textContent = local
+    const cards = [
+      ['local', this.dom.duoLocalBtn, this.dom.duoLocalSetup],
+      ['async', this.dom.duoAsyncBtn, this.dom.duoAsyncSetup],
+      ['online', this.dom.duoOnlineBtn, this.dom.duoOnlineSetup]
+    ];
+    cards.forEach(([key, btn, panel]) => {
+      if (btn) {
+        btn.classList.toggle('selected', type === key);
+        btn.setAttribute('aria-checked', type === key);
+      }
+      if (panel) panel.classList.toggle('hidden', type !== key);
+    });
+    this.dom.modeCaptionText.textContent = type === 'local'
       ? '2 giocatori, stesso telefono, 10 canzoni a turni alterni'
-      : '2 giocatori online, stesso turno: chi scrive prima vince il round';
+      : type === 'async'
+        ? 'Sfida asincrona: stesse canzoni, ognuno quando vuole'
+        : '2 giocatori online, stesso turno: chi scrive prima vince il round';
     this.updateStartButtonLabel();
   }
 
   handleOnlineNotReady(action) {
     const code = this.dom.onlineRoomCodeInput.value.trim().toUpperCase();
     this.dom.onlineStatusText.textContent = action === 'join' && code
-      ? `Codice ${code} salvato in mente: appena colleghiamo il backend, da qui entri nella stanza.`
-      : 'Struttura pronta: manca solo collegare il backend per stanze e classifiche online.';
+      ? `Codice ${code} salvato in mente: le stanze in tempo reale arrivano presto.`
+      : 'Stanze in tempo reale in arrivo: intanto usa la sfida asincrona.';
   }
 
   renderArtistChips() {
@@ -1435,8 +1467,8 @@ class SpotiGuessApp {
       : 'Gioca qualche partita e te lo dico.';
   }
 
-  leaderboardRow(rank, title, subtitle, score) {
-    return `<div class="leaderboard-row">
+  leaderboardRow(rank, title, subtitle, score, isMe) {
+    return `<div class="leaderboard-row${isMe ? ' is-me' : ''}">
       <div class="leaderboard-rank">${rank}</div>
       <div class="leaderboard-main"><strong>${this.escapeHTML(title)}</strong><span>${this.escapeHTML(subtitle)}</span></div>
       <div class="leaderboard-score">${this.escapeHTML(String(score))}</div>
@@ -1447,11 +1479,7 @@ class SpotiGuessApp {
     if (!this.dom.leaderboardBody) return;
     const tab = this.leaderboardTab;
     if (tab === 'online') {
-      this.dom.leaderboardBody.innerHTML = `<div class="online-leaderboard-card">
-        <strong>Classifiche online in arrivo</strong>
-        Arriveranno insieme alle stanze 1v1: stessa canzone, stesso turno, chi scrive prima la risposta giusta prende i punti.
-        <div class="scope-pills"><span>Globale</span><span>Amici</span><span>Settimanale</span><span>Sfida giornaliera</span><span>1v1 Online</span></div>
-      </div>`;
+      this.renderOnlineLeaderboard();
       return;
     }
     if (tab === 'daily') {
@@ -1472,6 +1500,211 @@ class SpotiGuessApp {
     this.dom.leaderboardBody.innerHTML = entries.length
       ? `<div class="leaderboard-list">${entries.map((e, i) => this.leaderboardRow(i + 1, `${e.score} punti · ${e.categoryName || e.categoryId}`, `${e.guessed}/${e.total} indovinate · ${Core.DIFFICULTIES[e.difficulty]?.label || e.difficulty} · ${new Date(e.createdAt).toLocaleDateString('it-IT')}`, `#${i + 1}`)).join('')}</div>`
       : '<div class="empty-state"><strong>Nessun record ancora</strong>Finisci una partita in singolo e la classifica personale parte da lì.</div>';
+  }
+
+  async renderOnlineLeaderboard() {
+    const body = this.dom.leaderboardBody;
+    if (!window.SGBackend) {
+      body.innerHTML = '<div class="empty-state"><strong>Online non raggiungibile</strong>Controlla la connessione e riprova: le classifiche locali funzionano comunque.</div>';
+      return;
+    }
+    body.innerHTML = '<div class="empty-state"><strong>Carico le classifiche online…</strong>Un attimo.</div>';
+    const today = this.todayKey();
+    const weekKey = window.SGBackend.weekKeyOf(today);
+    const [global, weekly, daily] = await Promise.all([
+      window.SGBackend.leaderboardGlobal(50),
+      window.SGBackend.leaderboardWeekly(weekKey, 50),
+      window.SGBackend.leaderboardDaily(today, 50)
+    ]);
+    if (this.leaderboardTab !== 'online') return;
+    const myUid = window.SGBackend.uid();
+    const section = (title, rows, emptyText) => `
+      <div class="leaderboard-section-title">${title}</div>
+      ${rows.length
+        ? `<div class="leaderboard-list">${rows.map((e, i) => this.leaderboardRow(
+            i + 1,
+            e.playerName || 'Giocatore',
+            `${e.guessed}/${e.total} indovinate · ${e.categoryName || ''}${e.mode === 'daily' ? ' · giornaliera' : ''}`,
+            `${e.score} pt`,
+            myUid && e.uid === myUid
+          )).join('')}</div>`
+        : `<div class="empty-state">${emptyText}</div>`}`;
+    body.innerHTML =
+      section('Globale', global, 'Ancora nessun risultato online: finisci una partita e sarai il primo.') +
+      section('Settimanale', weekly, 'Nessun risultato questa settimana.') +
+      section('Giornaliera di oggi', daily, 'Nessuno ha ancora giocato la sfida di oggi.');
+  }
+
+  // ===== Sfida asincrona =====
+  challengeLink(id) {
+    return `https://domcol05.github.io/SpotiGuess/?sfida=${encodeURIComponent(id)}`;
+  }
+
+  async checkChallengeInvite() {
+    const id = new URLSearchParams(location.search).get('sfida');
+    if (!id || !window.SGBackend || !this.dom.challengeInviteCard) return;
+    const challenge = await window.SGBackend.getChallenge(id);
+    if (!challenge) return;
+    this.pendingChallenge = challenge;
+    const diffLabel = Core.DIFFICULTIES[challenge.difficulty]?.label || challenge.difficulty;
+    const mine = window.SGBackend.uid() && challenge.creatorUid === window.SGBackend.uid();
+    const myEntry = mine ? null : await window.SGBackend.getMyChallengeEntry(id);
+    this.dom.challengeInviteTitle.textContent = mine
+      ? 'La tua sfida asincrona'
+      : `${challenge.creatorName || 'Un amico'} ti ha sfidato!`;
+    this.dom.challengeInviteText.textContent = mine
+      ? `${challenge.categoryName} · ${diffLabel} · hai fatto ${challenge.creatorScore} punti. Manda il link agli amici: giocano le stesse canzoni quando vogliono.`
+      : myEntry
+        ? `Hai già giocato questa sfida: ${myEntry.score} punti contro ${challenge.creatorScore} di ${challenge.creatorName || 'chi ti ha sfidato'}. Il punteggio che conta è uno solo.`
+        : `${challenge.categoryName} · ${diffLabel} · ${(challenge.songs || []).length} canzoni, le stesse sue. Punteggio da battere: ${challenge.creatorScore} punti. Giochi quando vuoi, chi fa più punti vince.`;
+    this.dom.btnChallengeAccept.textContent = mine ? 'Condividi il link' : (myEntry ? 'Vedi il confronto' : 'Accetta sfida');
+    this.dom.challengeInviteCard.classList.remove('hidden');
+    this.dom.challengeInviteCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  ignoreChallengeInvite() {
+    this.pendingChallenge = null;
+    if (this.dom.challengeInviteCard) this.dom.challengeInviteCard.classList.add('hidden');
+    history.replaceState(null, '', location.pathname);
+  }
+
+  async acceptChallengeInvite() {
+    const challenge = this.pendingChallenge;
+    if (!challenge) return;
+    const myUid = window.SGBackend ? window.SGBackend.uid() : null;
+    if (myUid && challenge.creatorUid === myUid) {
+      this.shareChallengeInvite(challenge.id, challenge);
+      return;
+    }
+    const myEntry = window.SGBackend ? await window.SGBackend.getMyChallengeEntry(challenge.id) : null;
+    if (myEntry) {
+      // Già giocata: mostra il confronto salvato, niente secondo tentativo che conta.
+      this.activeChallenge = challenge;
+      this.gameKind = 'challenge';
+      this.gameMode = 'solo';
+      this.soloScore = myEntry.score;
+      this.history = (challenge.songs || []).map(song => ({
+        song, guessed: false, attemptsUsed: 6, points: 0, timeUsed: '0s'
+      }));
+      this.totalSongsInGame = this.history.length;
+      this.resultRecorded = true;
+      this.showScreen('results');
+      this.dom.resultsSoloView.classList.remove('hidden');
+      this.dom.resultsDuoView.classList.add('hidden');
+      this.dom.finalSoloScore.textContent = myEntry.score;
+      this.dom.finalGuessedCount.textContent = `${myEntry.guessed}/${myEntry.total}`;
+      this.dom.finalAccuracyPct.textContent = `${Math.round((myEntry.guessed / (myEntry.total || 1)) * 100)}%`;
+      this.dom.finalAvgTime.textContent = '—';
+      this.dom.recapBoxTitle.textContent = 'Sfida già giocata';
+      this.dom.btnReplayLabel.textContent = 'Rivincita: nuove canzoni';
+      this.dom.btnShareResult.classList.remove('hidden');
+      this.dom.btnChallengeFriend.classList.add('hidden');
+      this.dom.btnChallengeRematch.classList.remove('hidden');
+      this.renderSongsRecapList();
+      this.renderChallengeResultBox();
+      return;
+    }
+    this.activeChallenge = challenge;
+    this.gameKind = 'challenge';
+    this.gameMode = 'solo';
+    this.setGameMode('solo');
+    this.setDifficulty(challenge.difficulty || 'normal');
+    this.selectedArtist = null;
+    this.selectedCategory = {
+      id: `challenge-${challenge.id}`,
+      name: challenge.categoryName || 'Sfida asincrona',
+      icon: '⚔️',
+      description: `Sfida di ${challenge.creatorName || 'un amico'}`,
+      tracks: (challenge.songs || []).map((song, i) => ({
+        id: `challenge_${challenge.id}_${i}`,
+        title: song.title, artist: song.artist, year: song.year
+      })),
+      isChallenge: true
+    };
+    if (this.dom.challengeInviteCard) this.dom.challengeInviteCard.classList.add('hidden');
+    await this.startNewGame({ challenge: true });
+  }
+
+  async createAsyncChallengeFromResult() {
+    if (!window.SGBackend) { alert('Backend non raggiungibile: controlla la connessione e riprova.'); return; }
+    const btn = this.dom.btnChallengeFriend;
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Creo la sfida…';
+    const guessed = this.history.filter(h => h.guessed).length;
+    const id = await window.SGBackend.createChallenge({
+      creatorName: this.profile.name || 'Giocatore',
+      categoryId: this.selectedCategory.id,
+      categoryName: this.selectedCategory.name,
+      difficulty: this.difficulty,
+      songs: this.history.map(h => ({ title: h.song.title, artist: h.song.artist, year: h.song.year })),
+      creatorScore: this.soloScore,
+      creatorGuessed: guessed
+    });
+    btn.disabled = false;
+    if (!id) {
+      btn.querySelector('span').textContent = 'Sfida un amico con queste canzoni';
+      alert('Non sono riuscito a creare la sfida: controlla la connessione e riprova.');
+      return;
+    }
+    btn.querySelector('span').textContent = 'Sfida creata: condividila ancora';
+    this.shareChallengeInvite(id, {
+      categoryName: this.selectedCategory.name,
+      creatorScore: this.soloScore
+    });
+  }
+
+  shareChallengeInvite(id, challenge) {
+    const link = this.challengeLink(id);
+    const text = `⚔️ Ti sfido a SpotiGuess! ${challenge.categoryName || ''}: ho fatto ${challenge.creatorScore} punti su 10 canzoni. Apri il link, gioca le stesse canzoni quando vuoi e prova a battermi: ${link}`;
+    this.shareText(text);
+  }
+
+  async renderChallengeResultBox() {
+    const box = this.dom.challengeResultBox;
+    const challenge = this.activeChallenge;
+    if (!box || !challenge) return;
+    box.classList.remove('hidden');
+    box.innerHTML = '<h4>⚔️ Sfida asincrona</h4><p>Carico il confronto…</p>';
+    const entries = window.SGBackend ? await window.SGBackend.listChallengeEntries(challenge.id) : [];
+    const myUid = window.SGBackend ? window.SGBackend.uid() : null;
+    const rows = [
+      { uid: challenge.creatorUid, playerName: challenge.creatorName || 'Creatore', score: challenge.creatorScore, guessed: challenge.creatorGuessed || 0, total: (challenge.songs || []).length, creator: true },
+      ...entries
+    ].sort((a, b) => (b.score - a.score) || ((b.guessed || 0) - (a.guessed || 0)));
+    const myRow = rows.find(r => myUid && r.uid === myUid);
+    const winner = rows[0];
+    const headline = !myRow
+      ? `In testa: ${winner.playerName} con ${winner.score} punti`
+      : winner.uid === myUid && rows.length > 1
+        ? '🏆 Hai vinto tu, per ora!'
+        : winner.uid === myUid
+          ? 'Sfida creata: in attesa degli amici'
+          : `Per ora vince ${winner.playerName} con ${winner.score} punti`;
+    box.innerHTML = `<h4>⚔️ ${this.escapeHTML(headline)}</h4>
+      <p>${this.escapeHTML(challenge.categoryName || '')} · stesse canzoni per tutti, ognuno quando vuole.</p>
+      <div class="leaderboard-list">${rows.map((e, i) => this.leaderboardRow(
+        i + 1,
+        `${e.playerName}${e.creator ? ' (creatore)' : ''}`,
+        `${e.guessed}/${e.total} indovinate`,
+        `${e.score} pt`,
+        myUid && e.uid === myUid
+      )).join('')}</div>`;
+  }
+
+  async startChallengeRematch() {
+    const challenge = this.activeChallenge;
+    // Rivincita: nuova partita stessa categoria/difficoltà, a fine partita
+    // il tasto crea la nuova sfida con le nuove canzoni.
+    this.activeChallenge = null;
+    this.gameKind = 'standard';
+    this.creatingAsyncChallenge = true;
+    const original = CATEGORIES_DATA.find(c => c.name === (challenge && challenge.categoryName));
+    if (original) this.selectCategory(original);
+    this.gameMode = 'duo';
+    this.setGameMode('duo');
+    this.setDuoType('async');
+    this.navigateTo('selection');
+    await this.startNewGame();
   }
 
   setGameMode(mode) {
@@ -1619,6 +1852,10 @@ class SpotiGuessApp {
     if (!this.dom.btnStartLabel) return;
     if (this.gameMode === 'duo' && this.duoType === 'online') {
       this.dom.btnStartLabel.textContent = 'Online in arrivo';
+      return;
+    }
+    if (this.gameMode === 'duo' && this.duoType === 'async') {
+      this.dom.btnStartLabel.textContent = `Gioca e crea sfida · ${this.selectedCategory.name}`;
       return;
     }
     const prefix = this.gameMode === 'duo' ? 'Sfida 1v1 · ' : 'Gioca ';
@@ -2178,13 +2415,21 @@ class SpotiGuessApp {
       return;
     }
 
+    // Creazione sfida asincrona: si gioca in singolo, a fine partita
+    // si crea la sfida con le canzoni effettivamente giocate.
+    if (this.gameMode === 'duo' && this.duoType === 'async' && !options.challenge) {
+      this.creatingAsyncChallenge = true;
+      this.gameMode = 'solo';
+    }
+    if (options.challenge) this.creatingAsyncChallenge = false;
+
     const spotifyUrlInInput = this.dom.spotifyUrlInput ? this.dom.spotifyUrlInput.value.trim() : '';
     if (!options.daily && spotifyUrlInInput && spotifyUrlInInput.includes('spotify.com/playlist') && (!this.selectedCategory.isCustom || this.selectedCategory.spotifyUrl !== spotifyUrlInInput)) {
       await this.handleSpotifyLinkLoad();
       return;
     }
 
-    if (!options.daily) {
+    if (!options.daily && !options.challenge) {
       if (this.selectedCategory.isCustom) this.gameKind = 'standard';
       else if (this.selectedCategory.artistOnly) this.gameKind = 'artist';
       else if (this.gameKind !== 'daily') this.gameKind = 'standard';
@@ -2204,7 +2449,13 @@ class SpotiGuessApp {
 
     try {
       let pool = [];
-      if (this.gameKind === 'daily') {
+      if (this.gameKind === 'challenge') {
+        // Stesse canzoni, stesso ordine, nessuna sostituzione con riserve:
+        // la sfida deve essere identica per creatore e amici.
+        this.playlist = [...(this.selectedCategory.tracks || [])];
+        this.reservePool = [];
+        this.totalSongsInGame = this.playlist.length;
+      } else if (this.gameKind === 'daily') {
         // Niente anti-ripetizione personale: devono essere uguali per tutti.
         pool = [...this.selectedCategory.tracks];
         // Riserve deterministiche nel caso un'anteprima non si trovi.
@@ -2252,7 +2503,7 @@ class SpotiGuessApp {
     } catch (e) {
       console.warn('Fallback to baseline tracks:', e);
       const pool = Core.uniqueTracks(this.selectedCategory.tracks || this.allKnownTracks);
-      const ordered = this.gameKind === 'daily' ? pool : Core.pickFreshTracks(pool, this.playedTrackKeys, pool.length);
+      const ordered = (this.gameKind === 'daily' || this.gameKind === 'challenge') ? pool : Core.pickFreshTracks(pool, this.playedTrackKeys, pool.length);
       this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
       this.playlist = ordered.slice(0, this.totalSongsInGame);
       this.reservePool = ordered.slice(this.totalSongsInGame);
@@ -2465,52 +2716,78 @@ class SpotiGuessApp {
   // ==========================================================================
   // AUTOCOMPLETE LIVE & RICERCA CANZONI (Locale + Live Apple Music / Deezer JSONP)
   // ==========================================================================
-  async fetchItunesSearch(query) {
-    const clean = query.trim().toLowerCase();
-    if (!clean || clean.length < 2) return [];
+  normalizeForSearch(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
-    if (this.itunesSearchCache.has(clean)) {
-      return this.itunesSearchCache.get(clean);
-    }
+  localSearchMatches(query) {
+    const tokens = this.normalizeForSearch(query).split(' ').filter(Boolean);
+    if (!tokens.length) return [];
+    const pool = [...(this.playlist || []), ...this.allKnownTracks];
+    const seen = new Set();
+    const scored = [];
+    pool.forEach(track => {
+      const sig = this.normalizeString(track.title) + '|' + this.normalizeString(track.artist);
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      const haystack = this.normalizeForSearch(`${track.title} ${track.artist}`);
+      if (!tokens.every(t => haystack.includes(t))) return;
+      const title = this.normalizeForSearch(track.title);
+      const score = title.startsWith(tokens.join(' ')) ? 0 : title.includes(tokens[0]) ? 1 : 2;
+      scored.push({ track, score });
+    });
+    return scored.sort((a, b) => a.score - b.score).slice(0, 6).map(x => x.track);
+  }
 
-    // 1. Prova con Apple iTunes
+  async fetchAppleSuggestions(clean) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2800);
     try {
-      if (this.searchAbortController) {
-        this.searchAbortController.abort();
-      }
-      this.searchAbortController = new AbortController();
-
       const url = `https://itunes.apple.com/search?term=${encodeURIComponent(clean)}&entity=song&limit=15&country=IT`;
-      const res = await fetch(url, { signal: this.searchAbortController.signal });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.results && data.results.length > 0) {
-          const results = data.results.map(item => ({
-            id: `itunes_${item.trackId}`,
-            title: item.trackName,
-            artist: item.artistName,
-            artworkUrl: item.artworkUrl60 || item.artworkUrl100,
-            year: item.releaseDate ? new Date(item.releaseDate).getFullYear() : '',
-            isOnline: true
-          }));
-          this.itunesSearchCache.set(clean, results);
-          return results;
-        }
-      }
-    } catch (err) {
-      if (err.name === 'AbortError') return [];
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) return []; // 403/429 rate-limit: copre Deezer
+      const data = await res.json();
+      return (data.results || []).map(item => ({
+        id: `itunes_${item.trackId}`,
+        title: item.trackName,
+        artist: item.artistName,
+        artworkUrl: item.artworkUrl60 || item.artworkUrl100,
+        year: item.releaseDate ? new Date(item.releaseDate).getFullYear() : '',
+        isOnline: true
+      }));
+    } catch (e) {
+      return [];
+    } finally {
+      clearTimeout(timer);
     }
+  }
 
-    // 2. Se iTunes fallisce o rate-limita (403), fallback istantaneo su Deezer JSONP
-    try {
-      const dzResults = await fetchDeezerSearchList(clean, 15);
-      if (dzResults && dzResults.length > 0) {
-        this.itunesSearchCache.set(clean, dzResults);
-        return dzResults;
-      }
-    } catch (e) {}
-
-    return [];
+  async fetchOnlineSuggestions(query) {
+    const clean = this.normalizeForSearch(query);
+    if (clean.length < 2) return [];
+    if (this.itunesSearchCache.has(clean)) return this.itunesSearchCache.get(clean);
+    // Apple e Deezer in parallelo: se Apple rate-limita (403/429) o è lento,
+    // i suggerimenti Deezer arrivano comunque. Mai cache di risultati vuoti.
+    const [apple, deezer] = await Promise.all([
+      this.fetchAppleSuggestions(clean),
+      fetchDeezerSearchList(clean, 15).catch(() => [])
+    ]);
+    const merged = [];
+    const seen = new Set();
+    [...apple, ...deezer].forEach(item => {
+      const sig = this.normalizeString(item.title) + '|' + this.normalizeString(item.artist);
+      if (seen.has(sig)) return;
+      seen.add(sig);
+      merged.push(item);
+    });
+    if (merged.length) this.itunesSearchCache.set(clean, merged);
+    return merged;
   }
 
   handleSearchInput(query) {
@@ -2525,57 +2802,41 @@ class SpotiGuessApp {
       else this.dom.btnSubmitGuess.setAttribute('disabled', 'true');
       return;
     }
-    
-    if (cleanQuery.length > 0) {
-      this.dom.btnClearSearch.classList.remove('hidden');
-    } else {
+
+    if (!cleanQuery) {
+      this.searchSeq = (this.searchSeq || 0) + 1;
       this.dom.btnClearSearch.classList.add('hidden');
       this.dom.autocompleteDropdown.classList.add('hidden');
       this.selectedGuess = null;
       this.dom.btnSubmitGuess.setAttribute('disabled', 'true');
       return;
     }
-
-    // Se l'utente digita almeno 2 caratteri, abilita il tasto di invio risposta
-    if (cleanQuery.length >= 2) {
-      this.dom.btnSubmitGuess.removeAttribute('disabled');
+    this.dom.btnClearSearch.classList.remove('hidden');
+    if (cleanQuery.length >= 2) this.dom.btnSubmitGuess.removeAttribute('disabled');
+    if (cleanQuery.length < 2) {
+      this.dom.autocompleteDropdown.classList.add('hidden');
+      return;
     }
 
-    // 1. Risultati locali istantanei (0ms latency)
-    const localMatches = this.allKnownTracks.filter(track => {
-      const matchTitle = track.title.toLowerCase().includes(cleanQuery.toLowerCase());
-      const matchArtist = track.artist.toLowerCase().includes(cleanQuery.toLowerCase());
-      return matchTitle || matchArtist;
-    }).slice(0, 6);
-
-    // Mostra subito i risultati locali
+    // 1. Risultati locali istantanei, accent-insensitive, da 2 caratteri.
+    const localMatches = this.localSearchMatches(cleanQuery);
     this.renderAutocompleteDropdown(localMatches, true);
 
-    // 2. Query in background in tempo reale all'API di Apple Music / iTunes
-    if (this.searchDebounceTimer) {
-      clearTimeout(this.searchDebounceTimer);
-    }
-
+    // 2. Online in background; solo l'ultima query digitata può ridisegnare.
+    const seq = (this.searchSeq = (this.searchSeq || 0) + 1);
+    if (this.searchDebounceTimer) clearTimeout(this.searchDebounceTimer);
     this.searchDebounceTimer = setTimeout(async () => {
-      const onlineResults = await this.fetchItunesSearch(cleanQuery);
-      
-      // Assicura che l'input non sia cambiato nel frattempo
+      const onlineResults = await this.fetchOnlineSuggestions(cleanQuery);
+      if (seq !== this.searchSeq) return;
       if (cleanQuery !== this.dom.guessSearchInput.value.trim()) return;
-
-      // Unisci e deduplica i risultati
       const combined = [...localMatches];
-      const seenSignatures = new Set(localMatches.map(t => this.normalizeString(t.title) + '|' + this.normalizeString(t.artist)));
-
+      const seen = new Set(localMatches.map(t => this.normalizeString(t.title) + '|' + this.normalizeString(t.artist)));
       onlineResults.forEach(item => {
         const sig = this.normalizeString(item.title) + '|' + this.normalizeString(item.artist);
-        if (!seenSignatures.has(sig)) {
-          seenSignatures.add(sig);
-          combined.push(item);
-        }
+        if (!seen.has(sig)) { seen.add(sig); combined.push(item); }
       });
-
       this.renderAutocompleteDropdown(combined.slice(0, 10), false);
-    }, 200);
+    }, 220);
   }
 
   renderAutocompleteDropdown(items, isSearchingMore) {
@@ -2914,8 +3175,27 @@ class SpotiGuessApp {
     this.dom.recapBoxTitle.textContent = `Riepilogo ${this.history.length} Canzoni`;
     this.dom.btnReplayLabel.textContent = this.gameMode === 'duo'
       ? 'Rivincita'
-      : (this.gameKind === 'daily' ? 'Rigioca sfida (non conta)' : 'Rigioca questa Categoria');
+      : this.gameKind === 'daily' ? 'Rigioca sfida (non conta)'
+      : this.gameKind === 'challenge' ? 'Rivincita: nuove canzoni'
+      : 'Rigioca questa Categoria';
     this.dom.btnShareResult.classList.remove('hidden');
+    if (this.dom.scoreHeroMax) {
+      const baseMax = (this.difficulty === 'hard' && this.gameKind !== 'daily' ? 120 : 100) * (this.history.length || 10);
+      this.dom.scoreHeroMax.textContent = `su ${baseMax} punti base + bonus serie`;
+    }
+    const canChallenge = this.gameMode === 'solo' && this.gameKind !== 'daily' && this.gameKind !== 'challenge';
+    this.dom.btnChallengeFriend.classList.toggle('hidden', !canChallenge);
+    if (canChallenge) {
+      this.dom.btnChallengeFriend.querySelector('span').textContent = this.creatingAsyncChallenge
+        ? 'Crea la sfida e mandala a un amico'
+        : 'Sfida un amico con queste canzoni';
+    }
+    this.dom.btnChallengeRematch.classList.toggle('hidden', this.gameKind !== 'challenge');
+    if (this.gameKind === 'challenge' && this.activeChallenge) {
+      this.renderChallengeResultBox();
+    } else if (this.dom.challengeResultBox) {
+      this.dom.challengeResultBox.classList.add('hidden');
+    }
 
     const totalCount = this.totalSongsInGame || TOTAL_SONGS_PER_GAME;
 
@@ -3008,9 +3288,12 @@ class SpotiGuessApp {
     if (this.gameMode === 'solo') {
       this.stats.totalPoints = (this.stats.totalPoints || 0) + this.soloScore;
       this.stats.bestScore = Math.max(this.stats.bestScore || 0, this.soloScore);
+      const onlineMode = this.gameKind === 'daily' ? 'daily'
+        : this.gameKind === 'artist' ? 'artist'
+        : this.gameKind === 'challenge' ? 'challenge' : 'solo';
       const payload = Core.buildResultPayload({
         clientResultId,
-        mode: this.gameKind === 'daily' ? 'daily' : 'solo',
+        mode: onlineMode,
         scope: this.gameKind === 'daily' ? 'daily' : 'personal',
         playerName,
         score: this.soloScore,
@@ -3035,6 +3318,29 @@ class SpotiGuessApp {
         this.saveJSON(STORAGE_KEYS.dailyResults, this.dailyResults);
       } else if (this.gameKind !== 'daily') {
         this.leaderboard.personal = [payload, ...(this.leaderboard.personal || [])].slice(0, 60);
+      }
+      // Risultato online (silenzioso se backend non raggiungibile).
+      // Giornaliera: solo il tentativo che conta.
+      if (window.SGBackend && (this.gameKind !== 'daily' || this.dailyScored)) {
+        const dateKey = this.todayKey();
+        window.SGBackend.submitResult({
+          mode: onlineMode,
+          categoryId: this.selectedCategory.id,
+          categoryName: this.selectedCategory.name,
+          difficulty,
+          score: this.soloScore,
+          guessed,
+          total,
+          playerName,
+          dateKey,
+          weekKey: window.SGBackend.weekKeyOf(dateKey),
+          challengeId: this.gameKind === 'challenge' && this.activeChallenge ? this.activeChallenge.id : null
+        });
+        if (this.gameKind === 'challenge' && this.activeChallenge) {
+          window.SGBackend.submitChallengeEntry(this.activeChallenge.id, {
+            playerName, score: this.soloScore, guessed, total
+          }).then(() => this.renderChallengeResultBox());
+        }
       }
     } else {
       const guessedA = this.duoState.historyA.filter(h => h.guessed).length;
@@ -3135,6 +3441,21 @@ class SpotiGuessApp {
     }
     const total = this.history.length;
     const guessed = this.history.filter(h => h.guessed).length;
+    if (this.gameKind === 'challenge' && this.activeChallenge) {
+      const c = this.activeChallenge;
+      const myName = this.profile.name || 'Tu';
+      return {
+        kind: 'duo', title: 'Sfida asincrona',
+        subtitle: `${c.categoryName || this.selectedCategory.name} · ${diffLabel}`,
+        headline: this.soloScore > c.creatorScore ? `Vince ${myName}!`
+          : this.soloScore < c.creatorScore ? `Vince ${c.creatorName || 'il creatore'}!` : 'Pareggio!',
+        players: [
+          { name: myName, score: this.soloScore, guessed, total, color: '#22c55e' },
+          { name: c.creatorName || 'Creatore', score: c.creatorScore, guessed: c.creatorGuessed || 0, total: (c.songs || []).length || total, color: '#a855f7' }
+        ],
+        history: this.history
+      };
+    }
     return {
       kind: 'solo',
       title: this.gameKind === 'artist' && this.selectedArtist ? `Modalità Artista` : this.selectedCategory.name,

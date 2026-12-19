@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261219-8">
+  <link rel="stylesheet" href="style.css?v=20261219-9">
 </head>
 <body>
 
@@ -62,6 +62,10 @@
               <strong>Locale</strong>
               <span>2 giocatori, stesso telefono, a turni</span>
             </button>
+            <button type="button" class="duo-type-card" id="duo-async-btn" aria-checked="false">
+              <strong>Asincrona</strong>
+              <span>Stesse canzoni, ognuno quando vuole</span>
+            </button>
             <button type="button" class="duo-type-card" id="duo-online-btn" aria-checked="false">
               <strong>Online <em>In arrivo</em></strong>
               <span>Stesso turno: chi scrive prima vince il round</span>
@@ -73,19 +77,33 @@
             <label>Giocatore B<input type="text" id="player-b-name-input" maxlength="18" value="Giocatore B" autocomplete="off"></label>
           </div>
 
+          <div id="duo-async-setup" class="duo-online-setup hidden">
+            <p><strong>Sfida un amico a distanza.</strong> Scegli categoria e difficoltà qui sotto, giochi le tue 10 canzoni e a fine partita mandi il link all'amico: lui gioca le <strong>stesse canzoni</strong> quando vuole, da casa sua. Chi fa più punti vince.</p>
+          </div>
+
           <div id="duo-online-setup" class="duo-online-setup hidden">
-            <p><strong>Stanza online in preparazione.</strong> La struttura è pronta: stessa canzone e stesso ascolto per entrambi, prima risposta giusta chiude il round. Manca solo collegare il backend.</p>
+            <p><strong>Stanza online in preparazione.</strong> La struttura è pronta: stessa canzone e stesso ascolto per entrambi, prima risposta giusta chiude il round. Il backend c'è già per sfide asincrone e classifiche; mancano le stanze in tempo reale.</p>
             <div class="online-room-row">
               <input type="text" id="online-room-code-input" maxlength="8" placeholder="Codice stanza" autocomplete="off" autocapitalize="characters">
               <button type="button" id="btn-online-create" class="btn-secondary-sm">Crea</button>
               <button type="button" id="btn-online-join" class="btn-secondary-sm">Unisciti</button>
             </div>
-            <p class="online-status" id="online-status-text">Classifiche online e stanze arriveranno insieme.</p>
+            <p class="online-status" id="online-status-text">Intanto sfida asincrona e classifiche online sono attive.</p>
           </div>
         </div>
       </div>
 
       <div class="selection-body">
+        <section class="challenge-invite-card hidden" id="challenge-invite-card" aria-label="Sfida ricevuta">
+          <span class="daily-kicker">Sfida asincrona</span>
+          <h2 id="challenge-invite-title">Ti hanno sfidato!</h2>
+          <p id="challenge-invite-text"></p>
+          <div class="challenge-invite-actions">
+            <button type="button" id="btn-challenge-accept" class="btn-daily">Accetta sfida</button>
+            <button type="button" id="btn-challenge-ignore" class="btn-daily-share">Ignora</button>
+          </div>
+        </section>
+
         <section class="daily-card" aria-label="Sfida giornaliera">
           <div>
             <span class="daily-kicker">Sfida giornaliera</span>
@@ -403,7 +421,7 @@
           <div class="score-card-hero">
             <span class="score-hero-label">PUNTEGGIO TOTALE</span>
             <div class="score-hero-value" id="final-solo-score">0</div>
-            <span class="score-hero-max">su 1000 punti massimi</span>
+            <span class="score-hero-max" id="score-hero-max">su 1000 punti massimi</span>
           </div>
 
           <div class="summary-metrics-row">
@@ -444,6 +462,8 @@
           </div>
         </div>
 
+        <div id="challenge-result-box" class="challenge-result-box hidden"></div>
+
         <!-- Recap delle 10 Canzoni -->
         <div class="songs-recap-box">
           <h4 class="recap-box-title" id="recap-box-title">Riepilogo Canzoni</h4>
@@ -458,8 +478,14 @@
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
             <span id="btn-replay-label">Rigioca questa Categoria</span>
           </button>
-          <button type="button" id="btn-share-result" class="btn-share-result hidden">
+          <button type="button" id="btn-share-result" class="btn-share-result">
             <span>Condividi su WhatsApp</span>
+          </button>
+          <button type="button" id="btn-challenge-friend" class="btn-challenge-friend hidden">
+            <span>Sfida un amico con queste canzoni</span>
+          </button>
+          <button type="button" id="btn-challenge-rematch" class="btn-challenge-friend hidden">
+            <span>Rivincita: nuova sfida, nuove canzoni</span>
           </button>
           <button type="button" id="btn-change-category" class="btn-secondary-action">
             <span>Cambia Categoria</span>
@@ -474,7 +500,7 @@
       <header class="app-header compact-header">
         <p class="screen-kicker">SpotiGuess</p>
         <h1 class="screen-title">Classifiche</h1>
-        <p class="app-tagline">I tuoi record su questo telefono. Quelle online arriveranno con le stanze 1v1.</p>
+        <p class="app-tagline">Record sul telefono e classifiche online vere, con gli amici.</p>
       </header>
       <div class="leaderboard-tabs" role="tablist" aria-label="Tipo di classifica">
         <button type="button" class="leaderboard-tab active" data-leaderboard-tab="personal">Personale</button>
@@ -590,7 +616,11 @@
     </nav>
   </div>
 
-  <script src="game-core.js?v=20261219-8"></script>
-  <script src="app.js?v=20261219-8"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="game-core.js?v=20261219-9"></script>
+  <script src="backend.js?v=20261219-9"></script>
+  <script src="app.js?v=20261219-9"></script>
 </body>
 </html>

@@ -1091,7 +1091,7 @@ body {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 0.92rem;
+  font-size: 16px; /* sotto i 16px iOS zooma sul campo e nasconde i suggerimenti */
   font-family: inherit;
   color: var(--text-primary);
   font-weight: 500;
@@ -1127,9 +1127,9 @@ body {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   list-style: none;
-  max-height: 220px;
+  max-height: min(240px, 38dvh);
   overflow-y: auto;
-  z-index: 100;
+  z-index: 300;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -1968,12 +1968,12 @@ body {
   box-shadow: var(--shadow-sm); backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
-.duo-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duo-type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .duo-type-card {
   border: 1.5px solid var(--border-light); background: rgba(255,255,255,.78);
   border-radius: 18px; padding: 13px; text-align: left; font: inherit; cursor: pointer;
 }
-.duo-type-card strong { display: block; font-size: .98rem; color: var(--text-primary); }
+.duo-type-card strong { display: block; font-size: .92rem; color: var(--text-primary); }
 .duo-type-card strong em {
   font-style: normal; font-size: .62rem; text-transform: uppercase; letter-spacing: .06em;
   color: #fff; background: var(--player-b-gradient); border-radius: 999px; padding: 2px 6px; vertical-align: 2px;
@@ -2136,3 +2136,30 @@ body {
   .leaderboard-tab { font-size: .7rem; }
   .profile-stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Sfida asincrona + classifiche online */
+.challenge-invite-card {
+  padding: 17px; border-radius: 24px; color: #fff; margin-bottom: 16px;
+  background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #a855f7);
+  box-shadow: 0 14px 30px rgba(124,58,237,.28);
+}
+.challenge-invite-card h2 { font-size: 1.18rem; letter-spacing: -.025em; margin: 3px 0; }
+.challenge-invite-card p { font-size: .82rem; line-height: 1.45; opacity: .94; }
+.challenge-invite-actions { display: flex; gap: 8px; margin-top: 13px; }
+.challenge-invite-actions .btn-daily { color: #6d28d9; flex: 1; }
+.btn-challenge-friend {
+  width: 100%; border: 0; border-radius: 18px; padding: 15px; font: inherit; font-weight: 850;
+  background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; cursor: pointer;
+}
+.btn-challenge-friend:disabled { opacity: .6; }
+.challenge-result-box {
+  background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.92);
+  border-radius: 22px; padding: 16px; margin: 14px 0; box-shadow: var(--shadow-sm);
+}
+.challenge-result-box h4 { font-size: 1.02rem; margin-bottom: 4px; }
+.challenge-result-box p { color: var(--text-secondary); font-size: .84rem; line-height: 1.45; }
+.challenge-result-box .leaderboard-list { margin-top: 12px; }
+.leaderboard-section-title { font-size: .95rem; font-weight: 850; margin: 18px 2px 9px; }
+.leaderboard-section-title:first-child { margin-top: 2px; }
+.leaderboard-row.is-me { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light-bg); }
+.leaderboard-row.is-me .leaderboard-rank { background: var(--primary); color: #fff; }
