@@ -20,7 +20,7 @@
 
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=20261219-13">
+  <link rel="stylesheet" href="style.css?v=20261219-14">
 </head>
 <body>
 
@@ -287,6 +287,7 @@
         </div>
 
         <div id="multiple-choice-box" class="multiple-choice-box hidden" aria-label="Scegli la risposta"></div>
+        <div class="guess-buttons-row hidden" id="easy-skip-row"><button type="button" id="btn-skip-easy" class="btn-skip">Salta</button></div>
 
         <!-- Autocomplete Guessing Section -->
         <div class="guess-input-section" id="guess-input-section">
@@ -535,7 +536,7 @@
           <h2>Il tuo punto forte</h2>
           <p id="profile-strongest-artist">Gioca qualche partita e te lo dico.</p>
           <h2>Stato online</h2>
-          <p>Profilo locale pronto. Account, stanze 1v1 e classifiche globali sono predisposti ma non ancora collegati a un backend.</p>
+          <p>Profilo e risultati online attivi senza password: classifiche e sfide asincrone si salvano sul backend. Stanze 1v1 in tempo reale in preparazione.</p>
         </section>
 
         <section class="profile-card profile-actions-card">
@@ -619,9 +620,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="game-core.js?v=20261219-13"></script>
-  <script src="artist-catalog.js?v=20261219-13"></script>
-  <script src="backend.js?v=20261219-13"></script>
-  <script src="app.js?v=20261219-13"></script>
+  <script src="game-core.js?v=20261219-14"></script>
+  <script src="artist-catalog.js?v=20261219-14"></script>
+  <script src="backend.js?v=20261219-14"></script>
+  <script src="app.js?v=20261219-14"></script>
 </body>
 </html>

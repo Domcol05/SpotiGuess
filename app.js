@@ -408,10 +408,11 @@ function isArtistMatchGlobal(searchedArtist, candidateArtist) {
   if (sNorm === cNorm) return true;
   if (cNorm.includes(sNorm) || sNorm.includes(cNorm)) return true;
 
-  const sWords = getSignificantWords(searchedArtist);
-  const cWords = getSignificantWords(candidateArtist);
-  const common = sWords.filter(w => w.length >= 3 && cWords.includes(w));
-  return common.length >= 1;
+  // Niente match per singola parola: Tony Boy non è Tony Effe.
+  // Il nome completo deve comparire tra i crediti (feat./collaborazioni inclusi).
+  const parts = candidateArtist.split(/\s*(?:,|&|\/|feat\.?|ft\.?|with|con)\s*/i)
+    .map(p => normalizeTrackString(p)).filter(Boolean);
+  return parts.some(p => p === sNorm);
 }
 
 function isTitleMatchGlobal(searchedTitle, candidateTitle) {
@@ -895,6 +896,7 @@ class SpotiGuessApp {
 
     // Cache di tutte le canzoni note per l'autocomplete globale
     this.allKnownTracks = Core.uniqueTracks([...this.buildAllTracksList(), ...Object.values(window.ARTIST_CATALOG || {}).flat()]);
+    this.dailyPool = [...this.allKnownTracks]; // immutabile: daily identica per tutti
 
     // Proprietà per la ricerca online in tempo reale (iTunes API)
     this.searchDebounceTimer = null;
@@ -1029,6 +1031,8 @@ class SpotiGuessApp {
       btnClearSearch: document.getElementById('btn-clear-search'),
       autocompleteDropdown: document.getElementById('autocomplete-dropdown'),
       btnSkipAttempt: document.getElementById('btn-skip-attempt'),
+      btnSkipEasy: document.getElementById('btn-skip-easy'),
+      easySkipRow: document.getElementById('easy-skip-row'),
       btnSubmitGuess: document.getElementById('btn-submit-guess'),
 
       // Screen 3: Reveal
@@ -1215,6 +1219,7 @@ class SpotiGuessApp {
 
     // Salta Tentativo
     this.dom.btnSkipAttempt.addEventListener('click', () => this.handleSkipAttempt());
+    if (this.dom.btnSkipEasy) this.dom.btnSkipEasy.addEventListener('click', () => this.handleSkipAttempt());
 
     // Invia Risposta
     this.dom.btnSubmitGuess.addEventListener('click', () => this.handleSubmitGuess());
@@ -1345,7 +1350,7 @@ class SpotiGuessApp {
   }
 
   currentSteps() {
-    return stepsForDifficulty(this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty);
+    return stepsForDifficulty(this.gameKind === 'daily' ? 'normal' : this.difficulty);
   }
 
   setDuoType(type) {
@@ -1626,6 +1631,7 @@ class SpotiGuessApp {
   }
 
   async createAsyncChallengeFromResult() {
+    if (this.createdChallengeId) { this.shareChallengeInvite(this.createdChallengeId, { categoryName: this.selectedCategory.name, creatorScore: this.soloScore }); return; }
     if (!window.SGBackend) { alert('Backend non raggiungibile: controlla la connessione e riprova.'); return; }
     const btn = this.dom.btnChallengeFriend;
     btn.disabled = true;
@@ -1646,6 +1652,7 @@ class SpotiGuessApp {
       alert('Non sono riuscito a creare la sfida: controlla la connessione e riprova.');
       return;
     }
+    this.createdChallengeId = id;
     btn.querySelector('span').textContent = 'Sfida creata: condividila ancora';
     this.shareChallengeInvite(id, {
       categoryName: this.selectedCategory.name,
@@ -2315,7 +2322,7 @@ class SpotiGuessApp {
         if (res.ok) {
           const data = await res.json();
           (data.results || [])
-            .filter(item => item.wrapperType === 'track')
+            .filter(item => item.wrapperType === 'track' && isArtistMatchGlobal(artist, item.artistName))
             .forEach(pushAppleTrack);
         }
       } else {
@@ -2357,7 +2364,7 @@ class SpotiGuessApp {
       name: `Sfida del ${this.dateLabel(today)}`,
       icon: '📅',
       description: 'Stesse 10 canzoni per tutti',
-      tracks: Core.pickDailyTracks(this.allKnownTracks, today, TOTAL_SONGS_PER_GAME),
+      tracks: Core.pickDailyTracks(this.dailyPool, today, TOTAL_SONGS_PER_GAME),
       isDaily: true
     };
     await this.startNewGame({ daily: true });
@@ -2425,7 +2432,7 @@ class SpotiGuessApp {
         // Riserve deterministiche nel caso un'anteprima non si trovi.
         const dailyKeys = new Set(pool.map(t => Core.trackKey(t)));
         const reserves = Core.pickDailyTracks(
-          this.allKnownTracks.filter(t => !dailyKeys.has(Core.trackKey(t))),
+          this.dailyPool.filter(t => !dailyKeys.has(Core.trackKey(t))),
           `${this.dailyDateKey}-reserve`,
           10
         );
@@ -2515,6 +2522,7 @@ class SpotiGuessApp {
   }
 
   async loadActiveSong(replacementCount = 0) {
+    this.roundLocked = false;
     this.currentAttempt = 1;
     this.selectedGuess = null;
     this.clearSearchInput();
@@ -2569,8 +2577,9 @@ class SpotiGuessApp {
   }
 
   async renderMultipleChoices() {
-    const easy = this.currentSteps() && Core.DIFFICULTIES[this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty].multipleChoice;
+    const easy = this.currentSteps() && Core.DIFFICULTIES[this.gameKind === 'daily' ? 'normal' : this.difficulty].multipleChoice;
     this.dom.multipleChoiceBox.classList.toggle('hidden', !easy);
+    if (this.dom.easySkipRow) this.dom.easySkipRow.classList.toggle('hidden', !easy);
     this.dom.guessInputSection.classList.toggle('hidden', Boolean(easy));
     if (!easy) {
       this.currentChoices = [];
@@ -2609,6 +2618,7 @@ class SpotiGuessApp {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'choice-btn';
+      btn.dataset.choiceId = String(choice.id || '');
       btn.innerHTML = `<strong>${this.escapeHTML(choice.title)}</strong><span>${this.escapeHTML(choice.artist)}${choice.year ? ` · ${this.escapeHTML(String(choice.year))}` : ''}</span>`;
       btn.addEventListener('click', () => {
         this.selectedGuess = choice;
@@ -2773,7 +2783,8 @@ class SpotiGuessApp {
   }
 
   handleSearchInput(query) {
-    const difficulty = this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty;
+    if (this.selectedGuess && query.trim() !== `${this.selectedGuess.title} - ${this.selectedGuess.artist}`) this.selectedGuess = null;
+    const difficulty = this.gameKind === 'daily' ? 'normal' : this.difficulty;
     if (difficulty === 'easy') return;
     const cleanQuery = query.trim();
     if (difficulty === 'hard') {
@@ -2884,6 +2895,7 @@ class SpotiGuessApp {
   // SALTA O INVIA TENTATIVO
   // ==========================================================================
   handleSkipAttempt() {
+    if (this.roundLocked) return;
     this.audioEngine.stopPlayback();
     this.resetPlayProgressUI();
 
@@ -2903,6 +2915,7 @@ class SpotiGuessApp {
   }
 
   handleSubmitGuess() {
+    if (this.roundLocked) return;
     const rawInput = this.dom.guessSearchInput.value.trim();
     if (!this.selectedGuess && !rawInput) return;
 
@@ -2940,7 +2953,7 @@ class SpotiGuessApp {
       }
 
       document.querySelectorAll('.choice-btn').forEach(btn => {
-        if (btn.textContent.includes(guessToEvaluate.title)) {
+        if (btn.dataset.choiceId === String(guessToEvaluate.id || '')) {
           btn.classList.add('wrong-choice');
           btn.disabled = true;
         }
@@ -2978,40 +2991,26 @@ class SpotiGuessApp {
   isGuessCorrect(guess, target) {
     if (!guess || !target) return false;
     if (guess.id && target.id && guess.id === target.id) return true;
-
-    const normTargetTitle = this.normalizeString(target.title);
-    const normGuessTitle = this.normalizeString(guess.title);
-
-    const normTargetArtist = this.normalizeString(target.artist);
-    const normGuessArtist = this.normalizeString(guess.artist);
-
-    // Controllo titolo
-    const titleExact = normTargetTitle === normGuessTitle;
-    const titleContains = normTargetTitle.includes(normGuessTitle) || (normGuessTitle.length >= 3 && normGuessTitle.includes(normTargetTitle));
-
-    const isTitleMatch = titleExact || titleContains;
-
-    // Se l'artista non è specificato nel guess (es. digitato solo "gelosa")
-    if (!normGuessArtist) {
-      return isTitleMatch;
+    // Testo "Titolo - Artista" digitato a mano: separa le due parti.
+    let gTitle = guess.title || '';
+    let gArtist = guess.artist || '';
+    if (!gArtist && gTitle.includes(' - ')) {
+      const parts = gTitle.split(' - ');
+      gTitle = parts[0];
+      gArtist = parts.slice(1).join(' - ');
     }
-
-    // Controllo artista con tolleranza feat e collaborazioni
-    const artistExact = normTargetArtist === normGuessArtist;
-    const artistContains = normTargetArtist.includes(normGuessArtist) || normGuessArtist.includes(normTargetArtist);
-    
-    // Controlla se almeno uno degli artisti coincide (es. Finesse, Shiva, Sfera Ebbasta, Guè)
-    const targetWords = (target.artist || '').toLowerCase().split(/[\s,&+]+/);
-    const guessWords = (guess.artist || '').toLowerCase().split(/[\s,&+]+/);
-    const hasSharedArtist = targetWords.some(w => w.length > 3 && guessWords.includes(w));
-
-    return isTitleMatch && (artistExact || artistContains || hasSharedArtist);
+    if (!isTitleMatchGlobal(gTitle, target.title)) return false;
+    if (!gArtist.trim()) return true;
+    return isArtistMatchGlobal(gArtist, target.artist)
+      || isArtistMatchGlobal(target.artist, gArtist);
   }
 
   // ==========================================================================
   // SCHERMATA 3: RIVELAZIONE BRANO (Mockup 4)
   // ==========================================================================
   finishSongRound(guessed, basePoints) {
+    if (this.roundLocked) return;
+    this.roundLocked = true;
     const activeTrack = this.playlist[this.currentSongIndex];
     const player = this.getCurrentPlayer();
     const timeUsed = this.currentSteps()[this.currentAttempt - 1].label;
@@ -3114,6 +3113,9 @@ class SpotiGuessApp {
   }
 
   handleNextSongTap() {
+    if (this.nextLocked) return;
+    this.nextLocked = true;
+    setTimeout(() => { this.nextLocked = false; }, 600);
     this.audioEngine.stopPlayback();
     const totalCount = this.totalSongsInGame || TOTAL_SONGS_PER_GAME;
     const isLastSong = this.currentSongIndex >= totalCount - 1;
@@ -3246,12 +3248,13 @@ class SpotiGuessApp {
   }
 
   recordCompletedGame() {
+    if (this.gameKind === 'daily' && !this.dailyScored) { this.resultRecorded = true; return; }
     if (this.resultRecorded || !this.history.length) return;
     this.resultRecorded = true;
     const total = this.history.length;
     const guessed = this.history.filter(h => h.guessed).length;
     const firstTry = this.history.filter(h => h.guessed && h.attemptsUsed === 1).length;
-    const difficulty = this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty;
+    const difficulty = this.gameKind === 'daily' ? 'normal' : this.difficulty;
     const playerName = this.profile.name || 'Giocatore';
     const now = new Date().toISOString();
     const clientResultId = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -3378,7 +3381,7 @@ class SpotiGuessApp {
     return Core.dailyShareText({
       dateLabel: this.dateLabel(today),
       score,
-      maxScore: 1000,
+      maxScore: null,
       history,
       url: location.href.split('#')[0]
     });
@@ -3419,7 +3422,7 @@ class SpotiGuessApp {
       const history = current ? this.history : (saved?.history || []);
       return {
         kind: 'daily', title: 'Sfida giornaliera', subtitle: this.dateLabel(today),
-        score: current ? this.soloScore : (saved?.score || 0), maxScore: 1000,
+        score: current ? this.soloScore : (saved?.score || 0), maxScore: null,
         guessed: history.filter(h => h.guessed).length, total: history.length || 10,
         streak: this.stats.dailyStreak || 0, history
       };
