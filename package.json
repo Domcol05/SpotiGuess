@@ -1,0 +1,10 @@
+{
+  "description": "Gioco musicale mobile: indovina la canzone italiana da brevi anteprime audio.",
+  "name": "spotiguess",
+  "private": true,
+  "scripts": {
+    "start": "node test-server.cjs",
+    "test": "node --test game-core.test.cjs"
+  },
+  "version": "1.1.0"
+}

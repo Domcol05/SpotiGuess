@@ -196,20 +196,162 @@ const CATEGORIES_DATA = [
       { id: 'i15', title: 'Post Concerto', artist: 'Coma_Cose', year: '2018' }
     ]
   }
+  ,
+  {
+    id: 'napoli',
+    name: 'Napoli & Neomelodico',
+    icon: '🌋',
+    description: 'Geolier, Rocco Hunt, Pino Daniele e classici napoletani',
+    searchQueries: ['musica napoletana', 'neomelodico', 'rap napoletano', 'canzoni napoletane'],
+    featuredArtists: ['Geolier', 'Rocco Hunt', 'Clementino', 'Pino Daniele', 'Liberato', 'Gigi D’Alessio', 'Nino D’Angelo', 'Franco Ricciardi', 'Gianni Celeste'],
+    tracks: [
+      { id: 'na1', title: 'I p’ me, tu p’ te', artist: 'Geolier', year: '2024' },
+      { id: 'na2', title: 'Nu juorno buono', artist: 'Rocco Hunt', year: '2014' },
+      { id: 'na3', title: 'Napule è', artist: 'Pino Daniele', year: '1977' },
+      { id: 'na4', title: 'Nove maggio', artist: 'Liberato', year: '2017' },
+      { id: 'na5', title: 'Quando sono lontano', artist: 'Clementino', year: '2015' },
+      { id: 'na6', title: 'Non dirgli mai', artist: 'Gigi D’Alessio', year: '2000' },
+      { id: 'na7', title: 'Senza giacca e cravatta', artist: 'Nino D’Angelo', year: '1982' },
+      { id: 'na8', title: 'Ancora', artist: 'Eduardo De Crescenzo', year: '1981' },
+      { id: 'na9', title: 'A un passo dalla luna', artist: 'Rocco Hunt & Ana Mena', year: '2020' },
+      { id: 'na10', title: 'Je sto vicino a te', artist: 'Pino Daniele', year: '1979' },
+      { id: 'na11', title: 'Episodio d’amore', artist: 'Geolier', year: '2024' },
+      { id: 'na12', title: 'O’ mar for', artist: 'Clementino', year: '2013' },
+      { id: 'na13', title: 'Tu t’e scurdat’ ’e me', artist: 'Liberato', year: '2017' },
+      { id: 'na14', title: 'Me staje appennenn’ amò', artist: 'Liberato', year: '2018' },
+      { id: 'na15', title: 'Quanno chiove', artist: 'Pino Daniele', year: '1980' }
+    ]
+  },
+  {
+    id: 'rap-nuovo',
+    name: 'Rap 2020-2026',
+    icon: '🔥',
+    description: 'Tony Boy, Kid Yugi, Shiva, Tedua e nuova scena',
+    searchQueries: ['rap italiano 2024', 'trap italiana', 'hip hop italiano nuovo'],
+    featuredArtists: ['Tony Boy', 'Kid Yugi', 'Shiva', 'Tedua', 'Sfera Ebbasta', 'Geolier', 'Lazza', 'Anna', 'Artie 5ive', 'Niky Savage'],
+    tracks: [
+      { id: 'rn1', title: 'Cenere', artist: 'Lazza', year: '2023' },
+      { id: 'rn2', title: 'Tuta Gold', artist: 'Mahmood', year: '2024' },
+      { id: 'rn3', title: 'I p’ me, tu p’ te', artist: 'Geolier', year: '2024' },
+      { id: 'rn4', title: 'Red Light', artist: 'Tedua', year: '2023' },
+      { id: 'rn5', title: '15 piani', artist: 'Sfera Ebbasta & Marracash', year: '2023' },
+      { id: 'rn6', title: '30°C', artist: 'Anna', year: '2024' },
+      { id: 'rn7', title: 'Take 5', artist: 'Shiva', year: '2022' },
+      { id: 'rn8', title: 'Donna', artist: 'Kid Yugi', year: '2024' },
+      { id: 'rn9', title: 'Gelosa', artist: 'Finesse ft. Shiva, Sfera Ebbasta & Guè', year: '2023' },
+      { id: 'rn10', title: 'Cookies N’ Cream', artist: 'Guè, Anna & Sfera Ebbasta', year: '2023' },
+      { id: 'rn11', title: 'Superclassico', artist: 'Ernia', year: '2020' },
+      { id: 'rn12', title: 'Infinity Love', artist: 'Marracash & Guè', year: '2021' },
+      { id: 'rn13', title: 'Auto Blu', artist: 'Shiva & Eiffel 65', year: '2020' },
+      { id: 'rn14', title: 'Bambina', artist: 'Sfera Ebbasta', year: '2023' },
+      { id: 'rn15', title: 'Hoe', artist: 'Tedua & Sfera Ebbasta', year: '2023' }
+    ]
+  },
+  {
+    id: 'tormentoni',
+    name: 'Tormentoni Estivi',
+    icon: '☀️',
+    description: 'Le hit da spiaggia e da macchina con finestrini abbassati',
+    searchQueries: ['tormentoni estate italiana', 'hit estate Italia', 'canzoni estive italiane'],
+    featuredArtists: ['The Kolors', 'Annalisa', 'Baby K', 'Giusy Ferreri', 'Elodie', 'Fred De Palma', 'Boomdabash', 'Rocco Hunt', 'Takagi & Ketra', 'Fedez'],
+    tracks: [
+      { id: 'te1', title: 'Italodisco', artist: 'The Kolors', year: '2023' },
+      { id: 'te2', title: 'Mon Amour', artist: 'Annalisa', year: '2023' },
+      { id: 'te3', title: 'Roma-Bangkok', artist: 'Baby K & Giusy Ferreri', year: '2015' },
+      { id: 'te4', title: 'Amore e Capoeira', artist: 'Takagi & Ketra, Giusy Ferreri & Sean Kingston', year: '2018' },
+      { id: 'te5', title: 'Margarita', artist: 'Elodie & Marracash', year: '2019' },
+      { id: 'te6', title: 'Una volta ancora', artist: 'Fred De Palma & Ana Mena', year: '2019' },
+      { id: 'te7', title: 'Karaoke', artist: 'Boomdabash & Alessandra Amoroso', year: '2020' },
+      { id: 'te8', title: 'A un passo dalla luna', artist: 'Rocco Hunt & Ana Mena', year: '2020' },
+      { id: 'te9', title: 'Mille', artist: 'Fedez, Achille Lauro & Orietta Berti', year: '2021' },
+      { id: 'te10', title: 'La Luna e la Gatta', artist: 'Takagi & Ketra, Tommaso Paradiso & Jovanotti', year: '2022' },
+      { id: 'te11', title: 'Disco Paradise', artist: 'Fedez, Annalisa & Articolo 31', year: '2023' },
+      { id: 'te12', title: 'Italiana', artist: 'J-Ax & Fedez', year: '2018' },
+      { id: 'te13', title: 'Voglio ballare con te', artist: 'Baby K & Andrés Dvicio', year: '2017' },
+      { id: 'te14', title: 'Non ti dico no', artist: 'Boomdabash & Loredana Bertè', year: '2018' },
+      { id: 'te15', title: 'Bellissima', artist: 'Annalisa', year: '2022' }
+    ]
+  },
+  {
+    id: 'anni90',
+    name: 'Anni ’90 & 883',
+    icon: '📼',
+    description: '883, Jovanotti, Articolo 31 e nostalgia vera',
+    searchQueries: ['883 canzoni', 'musica italiana anni 90', 'hit italiane 1990'],
+    featuredArtists: ['883', 'Max Pezzali', 'Jovanotti', 'Articolo 31', 'Vasco Rossi', 'Ligabue', 'Laura Pausini', 'Eros Ramazzotti', 'Giorgia'],
+    tracks: [
+      { id: 'n1', title: 'Hanno ucciso l’Uomo Ragno', artist: '883', year: '1992' },
+      { id: 'n2', title: 'Come mai', artist: '883', year: '1993' },
+      { id: 'n3', title: 'Sei un mito', artist: '883', year: '1993' },
+      { id: 'n4', title: 'Nord sud ovest est', artist: '883', year: '1993' },
+      { id: 'n5', title: 'Serenata rap', artist: 'Jovanotti', year: '1994' },
+      { id: 'n6', title: 'L’ombelico del mondo', artist: 'Jovanotti', year: '1995' },
+      { id: 'n7', title: 'Tranqi Funky', artist: 'Articolo 31', year: '1996' },
+      { id: 'n8', title: 'Gli spari sopra', artist: 'Vasco Rossi', year: '1993' },
+      { id: 'n9', title: 'Certe Notti', artist: 'Ligabue', year: '1995' },
+      { id: 'n10', title: 'La solitudine', artist: 'Laura Pausini', year: '1993' },
+      { id: 'n11', title: 'Più bella cosa', artist: 'Eros Ramazzotti', year: '1996' },
+      { id: 'n12', title: 'Come saprei', artist: 'Giorgia', year: '1995' },
+      { id: 'n13', title: 'Con un deca', artist: '883', year: '1992' },
+      { id: 'n14', title: 'Rotta per casa di Dio', artist: '883', year: '1993' },
+      { id: 'n15', title: 'La regola dell’amico', artist: '883', year: '1997' }
+    ]
+  },
+  {
+    id: 'sanremo-anni',
+    name: 'Sanremo per Anno',
+    icon: '💐',
+    description: 'Vincitori e hit dell’Ariston, anno sempre in vista',
+    searchQueries: ['Sanremo vincitori', 'festival di Sanremo canzoni', 'Sanremo hit'],
+    featuredArtists: ['Marco Mengoni', 'Mahmood', 'Måneskin', 'Diodato', 'Francesco Gabbani', 'Angelina Mango', 'Annalisa', 'Tananai', 'Elisa', 'Giorgia'],
+    tracks: [
+      { id: 'sa1', title: 'Due Vite', artist: 'Marco Mengoni', year: '2023' },
+      { id: 'sa2', title: 'Brividi', artist: 'Mahmood & BLANCO', year: '2022' },
+      { id: 'sa3', title: 'Zitti e Buoni', artist: 'Måneskin', year: '2021' },
+      { id: 'sa4', title: 'Fai Rumore', artist: 'Diodato', year: '2020' },
+      { id: 'sa5', title: 'Soldi', artist: 'Mahmood', year: '2019' },
+      { id: 'sa6', title: 'Non Mi Avete Fatto Niente', artist: 'Ermal Meta & Fabrizio Moro', year: '2018' },
+      { id: 'sa7', title: 'Occidentali’s Karma', artist: 'Francesco Gabbani', year: '2017' },
+      { id: 'sa8', title: 'Un giorno mi dirai', artist: 'Stadio', year: '2016' },
+      { id: 'sa9', title: 'Grande Amore', artist: 'Il Volo', year: '2015' },
+      { id: 'sa10', title: 'Controvento', artist: 'Arisa', year: '2014' },
+      { id: 'sa11', title: 'L’essenziale', artist: 'Marco Mengoni', year: '2013' },
+      { id: 'sa12', title: 'La Noia', artist: 'Angelina Mango', year: '2024' },
+      { id: 'sa13', title: 'Sinceramente', artist: 'Annalisa', year: '2024' },
+      { id: 'sa14', title: 'Tango', artist: 'Tananai', year: '2023' },
+      { id: 'sa15', title: 'Chiamami ancora amore', artist: 'Roberto Vecchioni', year: '2011' }
+    ]
+  }
+
 ];
 
 // ============================================================================
 // 2. COSTANTI DI GIOCO E REGOLE
 // ============================================================================
-// 6 Intervalli di ascolto per brano (in secondi e millisecondi)
-const TIME_STEPS = [
-  { step: 1, seconds: 0.8, ms: 800, label: '0.5s', points: 100 },
-  { step: 2, seconds: 1.5, ms: 1500, label: '1.5s', points: 80 },
-  { step: 3, seconds: 3.0, ms: 3000, label: '3s', points: 60 },
-  { step: 4, seconds: 5.0, ms: 5000, label: '5s', points: 40 },
-  { step: 5, seconds: 9.0, ms: 9000, label: '9s', points: 20 },
-  { step: 6, seconds: 15.0, ms: 15000, label: '15s', points: 10 }
-];
+const Core = window.SpotiGuessCore;
+const APP_VERSION = '1.1';
+const STORAGE_KEYS = {
+  customPlaylists: 'spotiguess_custom_playlists',
+  profile: 'spotiguess_profile_v1',
+  stats: 'spotiguess_stats_v1',
+  leaderboard: 'spotiguess_leaderboard_v1',
+  playedTracks: 'spotiguess_played_tracks_v1',
+  dailyResults: 'spotiguess_daily_results_v1'
+};
+const ARTIST_MODES = ['Geolier', 'Tedua', 'Tony Boy', 'Sfera Ebbasta', 'Rocco Hunt', 'Shiva', 'Kid Yugi', 'Annalisa', 'Lazza', 'Mahmood'];
+
+// 6 intervalli di ascolto: cambiano con la difficoltà, anno sempre visibile.
+function stepsForDifficulty(difficulty) {
+  const config = Core.DIFFICULTIES[difficulty] || Core.DIFFICULTIES.normal;
+  return config.steps.map((seconds, index) => ({
+    step: index + 1,
+    seconds,
+    ms: Math.round(seconds * 1000),
+    label: `${seconds}s`,
+    points: config.points[index]
+  }));
+}
+const TIME_STEPS = stepsForDifficulty('normal');
 
 const TOTAL_SONGS_PER_GAME = 10;
 const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 48; // r=48 in SVG progress circle
@@ -465,20 +607,18 @@ class HybridAudioEngine {
   }
 
   /**
-   * Cerca e memorizza in cache il preview audio e la cover HD da Deezer (JSONP) o Apple iTunes
+   * Anteprima audio: Apple Music/iTunes è la fonte principale.
+   * Deezer resta solo come riserva se Apple non trova il brano o non risponde.
+   * Un fallimento non viene messo in cache: al prossimo tentativo si riprova.
    */
-  async fetchTrackDetails(track) {
+  async fetchTrackDetails(track, forceRetry = false) {
     if (!track) return null;
-
-    // Se ha già previewUrl definito (es. da playlist caricata), usalo subito
-    if (track.previewUrl) {
-      return track;
-    }
-
-    if (this.cache.has(track.id)) {
+    if (track.previewUrl) return track;
+    if (!forceRetry && this.cache.has(track.id)) {
       const cached = this.cache.get(track.id);
       if (cached && cached.previewUrl) return cached;
     }
+    if (forceRetry) this.cache.delete(track.id);
 
     const cleanArtist = (track.artist || '').split(/[,&/]/)[0].replace(/\s*ft\.?.*$/i, '').replace(/\s*feat\.?.*$/i, '').trim();
     const cleanTitle = (track.title || '').replace(/\s*-\s*Rmx/i, '').replace(/\s*\(feat\..*?\)/i, '').replace(/\s*\[.*?\]/i, '').trim();
@@ -492,27 +632,9 @@ class HybridAudioEngine {
       searchQueries.push(track.title);
     }
 
-    // 1. Prova Deezer JSONP (infallibile da browser, zero CORS, zero blocchi Akamai 403)
-    for (const q of searchQueries) {
-      if (!q.trim()) continue;
-      try {
-        const dz = await fetchDeezerTrack(q, track.title, track.artist);
-        if (dz && dz.previewUrl && isTitleMatchGlobal(track.title, dz.title) && isArtistMatchGlobal(track.artist, dz.artist)) {
-          const details = {
-            id: track.id,
-            previewUrl: dz.previewUrl,
-            artworkUrl: dz.artworkUrl || track.artworkUrl || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
-            year: dz.year || track.year || '2023',
-            title: track.title,
-            artist: track.artist
-          };
-          this.cache.set(track.id, details);
-          return details;
-        }
-      } catch (e) {}
-    }
+    const fallbackArtwork = track.artworkUrl || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80';
 
-    // 2. Prova Apple iTunes
+    // 1. Apple Music / iTunes
     for (const q of searchQueries) {
       if (!q.trim()) continue;
       try {
@@ -523,41 +645,57 @@ class HybridAudioEngine {
         clearTimeout(timeout);
         if (!response.ok) continue;
         const data = await response.json();
-        if (data.results && data.results.length > 0) {
-          const item = data.results.find(x => 
-            x.previewUrl &&
-            isTitleMatchGlobal(track.title, x.trackName) &&
-            isArtistMatchGlobal(track.artist, x.artistName)
-          );
-          if (item && item.previewUrl) {
-            const hdArtwork = item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : null;
-            const releaseYear = item.releaseDate ? new Date(item.releaseDate).getFullYear() : track.year;
-            const details = {
-              id: track.id,
-              previewUrl: item.previewUrl,
-              artworkUrl: hdArtwork || item.artworkUrl100 || track.artworkUrl || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
-              year: releaseYear || track.year || '2023',
-              title: track.title,
-              artist: track.artist
-            };
-            this.cache.set(track.id, details);
-            return details;
-          }
+        const item = (data.results || []).find(x =>
+          x.previewUrl &&
+          isTitleMatchGlobal(track.title, x.trackName) &&
+          isArtistMatchGlobal(track.artist, x.artistName)
+        );
+        if (item) {
+          const details = {
+            id: track.id,
+            previewUrl: item.previewUrl,
+            artworkUrl: (item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : item.artworkUrl100) || fallbackArtwork,
+            year: item.releaseDate ? String(new Date(item.releaseDate).getFullYear()) : (track.year || ''),
+            title: track.title,
+            artist: track.artist,
+            source: 'apple'
+          };
+          this.cache.set(track.id, details);
+          return details;
         }
       } catch (e) {}
     }
 
-    // 3. Fallback sicuro se l'API non risponde
-    const fallback = {
+    // 2. Deezer, solo riserva
+    for (const q of searchQueries) {
+      if (!q.trim()) continue;
+      try {
+        const dz = await fetchDeezerTrack(q, track.title, track.artist);
+        if (dz && dz.previewUrl && isTitleMatchGlobal(track.title, dz.title) && isArtistMatchGlobal(track.artist, dz.artist)) {
+          const details = {
+            id: track.id,
+            previewUrl: dz.previewUrl,
+            artworkUrl: dz.artworkUrl || fallbackArtwork,
+            year: dz.year || track.year || '',
+            title: track.title,
+            artist: track.artist,
+            source: 'deezer'
+          };
+          this.cache.set(track.id, details);
+          return details;
+        }
+      } catch (e) {}
+    }
+
+    return {
       id: track.id,
       previewUrl: null,
-      artworkUrl: track.artworkUrl || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
-      year: track.year || '2023',
+      artworkUrl: fallbackArtwork,
+      year: track.year || '',
       title: track.title,
-      artist: track.artist
+      artist: track.artist,
+      source: null
     };
-    this.cache.set(track.id, fallback);
-    return fallback;
   }
 
   /**
@@ -712,7 +850,27 @@ class SpotiGuessApp {
 
     // Stato di gioco
     this.gameMode = 'solo'; // 'solo' | 'duo'
+    this.duoType = 'local'; // 'local' | 'online' (online predisposto, backend da collegare)
+    this.difficulty = 'normal'; // 'easy' | 'normal' | 'hard'
+    this.gameKind = 'standard'; // 'standard' | 'daily' | 'artist'
+    this.dailyDateKey = null;
+    this.dailyScored = false;
+    this.selectedArtist = null;
     this.selectedCategory = CATEGORIES_DATA[0];
+    this.reservePool = [];
+    this.playerNames = { a: 'Giocatore A', b: 'Giocatore B' };
+    this.streaks = { solo: 0, a: 0, b: 0 };
+    this.tiebreakExtensions = 0;
+    this.resultRecorded = false;
+    this.currentChoices = [];
+    this.leaderboardTab = 'personal';
+    this.profile = this.loadJSON(STORAGE_KEYS.profile, { name: '' });
+    this.stats = this.loadJSON(STORAGE_KEYS.stats, null) || this.emptyStats();
+    this.leaderboard = this.loadJSON(STORAGE_KEYS.leaderboard, { personal: [], daily: [], duoMatches: [] });
+    this.dailyResults = this.loadJSON(STORAGE_KEYS.dailyResults, {});
+    this.playedTrackKeys = this.loadJSON(STORAGE_KEYS.playedTracks, []);
+    // Struttura pronta per la gara online: stesso turno, chi scrive prima.
+    this.onlineSession = new Core.OnlineRaceSession({ totalRounds: TOTAL_SONGS_PER_GAME });
     this.playlist = [];
     this.totalSongsInGame = TOTAL_SONGS_PER_GAME;
     this.currentSongIndex = 0;
@@ -745,7 +903,12 @@ class SpotiGuessApp {
 
     this.initDOM();
     this.attachEvents();
+    this.renderArtistChips();
     this.renderCategories();
+    this.refreshDailyCard();
+    this.renderProfile();
+    this.renderLeaderboard();
+    this.registerServiceWorker();
   }
 
   buildAllTracksList() {
@@ -774,7 +937,9 @@ class SpotiGuessApp {
         selection: document.getElementById('screen-selection'),
         game: document.getElementById('screen-game'),
         reveal: document.getElementById('screen-reveal'),
-        results: document.getElementById('screen-results')
+        results: document.getElementById('screen-results'),
+        leaderboard: document.getElementById('screen-leaderboard'),
+        profile: document.getElementById('screen-profile')
       },
       // Screen 1: Selection
       modeSoloBtn: document.getElementById('mode-solo-btn'),
@@ -788,6 +953,31 @@ class SpotiGuessApp {
       spotifyStatusMsg: document.getElementById('spotify-status-msg'),
       btnStartGame: document.getElementById('btn-start-game'),
       btnStartLabel: document.getElementById('btn-start-label'),
+      duoTypePanel: document.getElementById('duo-type-panel'),
+      duoLocalBtn: document.getElementById('duo-local-btn'),
+      duoOnlineBtn: document.getElementById('duo-online-btn'),
+      duoLocalSetup: document.getElementById('duo-local-setup'),
+      duoOnlineSetup: document.getElementById('duo-online-setup'),
+      playerANameInput: document.getElementById('player-a-name-input'),
+      playerBNameInput: document.getElementById('player-b-name-input'),
+      onlineRoomCodeInput: document.getElementById('online-room-code-input'),
+      btnOnlineCreate: document.getElementById('btn-online-create'),
+      btnOnlineJoin: document.getElementById('btn-online-join'),
+      onlineStatusText: document.getElementById('online-status-text'),
+      dailyTitle: document.getElementById('daily-title'),
+      dailySubtitle: document.getElementById('daily-subtitle'),
+      btnDailyGame: document.getElementById('btn-daily-game'),
+      btnDailyShareHome: document.getElementById('btn-daily-share-home'),
+      difficultyDescription: document.getElementById('difficulty-description'),
+      artistChips: document.getElementById('artist-chips'),
+      bottomNav: document.getElementById('bottom-nav'),
+      leaderboardBody: document.getElementById('leaderboard-body'),
+      profileAvatar: document.getElementById('profile-avatar'),
+      profileNameInput: document.getElementById('profile-name-input'),
+      profileStatsGrid: document.getElementById('profile-stats-grid'),
+      profileStrongestArtist: document.getElementById('profile-strongest-artist'),
+      btnResetPlayedHistory: document.getElementById('btn-reset-played-history'),
+      btnResetStats: document.getElementById('btn-reset-stats'),
 
       // Modal Custom Playlist Builder
       modalCustomPlaylist: document.getElementById('modal-custom-playlist'),
@@ -821,6 +1011,8 @@ class SpotiGuessApp {
       playCircleProgress: document.getElementById('play-circle-progress'),
       playTimeSecondsTag: document.getElementById('play-time-seconds-tag'),
       playFeedbackStatus: document.getElementById('play-feedback-status'),
+      guessInputSection: document.getElementById('guess-input-section'),
+      multipleChoiceBox: document.getElementById('multiple-choice-box'),
       guessSearchInput: document.getElementById('guess-search-input'),
       btnClearSearch: document.getElementById('btn-clear-search'),
       autocompleteDropdown: document.getElementById('autocomplete-dropdown'),
@@ -845,6 +1037,8 @@ class SpotiGuessApp {
       revealDuoScores: document.getElementById('reveal-duo-scores'),
       duoRevealPtsA: document.getElementById('duo-reveal-pts-a'),
       duoRevealPtsB: document.getElementById('duo-reveal-pts-b'),
+      duoRevealNameA: document.getElementById('duo-reveal-name-a'),
+      duoRevealNameB: document.getElementById('duo-reveal-name-b'),
       btnNextSong: document.getElementById('btn-next-song'),
       btnNextLabel: document.getElementById('btn-next-label'),
 
@@ -860,6 +1054,11 @@ class SpotiGuessApp {
       winnerDetail: document.getElementById('winner-detail'),
       cardPlayerAFinal: document.getElementById('card-player-a-final'),
       cardPlayerBFinal: document.getElementById('card-player-b-final'),
+      finalNamePlayerA: document.getElementById('final-name-player-a'),
+      finalNamePlayerB: document.getElementById('final-name-player-b'),
+      recapBoxTitle: document.getElementById('recap-box-title'),
+      btnReplayLabel: document.getElementById('btn-replay-label'),
+      btnShareResult: document.getElementById('btn-share-result'),
       finalPtsPlayerA: document.getElementById('final-pts-player-a'),
       finalGuessedPlayerA: document.getElementById('final-guessed-player-a'),
       finalPtsPlayerB: document.getElementById('final-pts-player-b'),
@@ -882,6 +1081,51 @@ class SpotiGuessApp {
     // Switch Modalità (Singolo vs 1 vs 1)
     this.dom.modeSoloBtn.addEventListener('click', () => this.setGameMode('solo'));
     this.dom.modeDuoBtn.addEventListener('click', () => this.setGameMode('duo'));
+    this.dom.duoLocalBtn.addEventListener('click', () => this.setDuoType('local'));
+    this.dom.duoOnlineBtn.addEventListener('click', () => this.setDuoType('online'));
+    this.dom.btnOnlineCreate.addEventListener('click', () => this.handleOnlineNotReady('create'));
+    this.dom.btnOnlineJoin.addEventListener('click', () => this.handleOnlineNotReady('join'));
+    document.querySelectorAll('.difficulty-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.setDifficulty(btn.dataset.difficulty));
+    });
+    this.dom.btnDailyGame.addEventListener('click', () => this.startDailyGame());
+    this.dom.btnDailyShareHome.addEventListener('click', () => this.shareDailyResult());
+    document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.navigateTo(btn.dataset.navScreen));
+    });
+    document.querySelectorAll('.leaderboard-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.leaderboardTab = btn.dataset.leaderboardTab;
+        document.querySelectorAll('.leaderboard-tab').forEach(b => b.classList.toggle('active', b === btn));
+        this.renderLeaderboard();
+      });
+    });
+    this.dom.profileNameInput.addEventListener('input', () => {
+      this.profile.name = this.dom.profileNameInput.value.trim();
+      this.saveJSON(STORAGE_KEYS.profile, this.profile);
+      this.renderProfileAvatar();
+    });
+    this.dom.btnResetPlayedHistory.addEventListener('click', () => {
+      if (!confirm('Azzero l’elenco dei brani già usciti? Potranno ricapitare subito.')) return;
+      this.playedTrackKeys = [];
+      this.saveJSON(STORAGE_KEYS.playedTracks, this.playedTrackKeys);
+      alert('Fatto: i brani possono ricapitare.');
+    });
+    this.dom.btnResetStats.addEventListener('click', () => {
+      if (!confirm('Azzero statistiche, record e classifiche locali? Non si può annullare.')) return;
+      this.stats = this.emptyStats();
+      this.leaderboard = { personal: [], daily: [], duoMatches: [] };
+      this.dailyResults = {};
+      this.saveJSON(STORAGE_KEYS.stats, this.stats);
+      this.saveJSON(STORAGE_KEYS.leaderboard, this.leaderboard);
+      this.saveJSON(STORAGE_KEYS.dailyResults, this.dailyResults);
+      this.refreshDailyCard();
+      this.renderProfile();
+      this.renderLeaderboard();
+    });
+    if (this.dom.btnShareResult) {
+      this.dom.btnShareResult.addEventListener('click', () => this.shareCurrentResult());
+    }
 
     // Carica Spotify Link
     this.dom.btnLoadSpotify.addEventListener('click', () => this.handleSpotifyLinkLoad());
@@ -966,7 +1210,7 @@ class SpotiGuessApp {
 
     // Rigioca
     this.dom.btnReplaySame.addEventListener('click', () => this.startNewGame());
-    this.dom.btnChangeCategory.addEventListener('click', () => this.showScreen('selection'));
+    this.dom.btnChangeCategory.addEventListener('click', () => { if (this.gameKind === 'daily') this.gameKind = 'standard'; this.navigateTo('selection'); });
   }
 
   // ==========================================================================
@@ -980,28 +1224,253 @@ class SpotiGuessApp {
   }
 
   showScreen(screenKey) {
-    Object.values(this.dom.screens).forEach(scr => scr.classList.remove('active'));
+    Object.values(this.dom.screens).forEach(scr => scr && scr.classList.remove('active'));
     const target = this.dom.screens[screenKey];
     if (target) {
       target.classList.add('active');
       window.scrollTo(0, 0);
     }
+    const mainScreens = ['selection', 'leaderboard', 'profile'];
+    if (this.dom.bottomNav) {
+      this.dom.bottomNav.classList.toggle('hidden', !mainScreens.includes(screenKey));
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const active = btn.dataset.navScreen === screenKey;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+    }
+  }
+
+  navigateTo(screenKey) {
+    this.audioEngine.stopPlayback();
+    if (screenKey === 'leaderboard') this.renderLeaderboard();
+    if (screenKey === 'profile') this.renderProfile();
+    if (screenKey === 'selection') this.refreshDailyCard();
+    this.showScreen(screenKey);
+  }
+
+  registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!window.isSecureContext && location.hostname !== 'localhost') return;
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  saveJSON(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  emptyStats() {
+    return {
+      games: 0, songs: 0, guessed: 0, firstTry: 0, totalPoints: 0,
+      bestScore: 0, dailyStreak: 0, bestDailyStreak: 0, lastDailyDate: null,
+      artistStats: {}, categoryStats: {}
+    };
+  }
+
+  todayKey() {
+    // Data italiana: la sfida cambia a mezzanotte in Italia.
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+    return `${map.year}-${map.month}-${map.day}`;
+  }
+
+  dateLabel(dateKey) {
+    const [y, m, d] = String(dateKey).split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  setDifficulty(difficulty) {
+    if (!Core.DIFFICULTIES[difficulty]) return;
+    this.difficulty = difficulty;
+    document.querySelectorAll('.difficulty-btn').forEach(btn => {
+      const active = btn.dataset.difficulty === difficulty;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-checked', active);
+    });
+    this.dom.difficultyDescription.textContent = Core.DIFFICULTIES[difficulty].description;
+  }
+
+  currentSteps() {
+    return stepsForDifficulty(this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty);
+  }
+
+  setDuoType(type) {
+    this.duoType = type;
+    const local = type === 'local';
+    this.dom.duoLocalBtn.classList.toggle('selected', local);
+    this.dom.duoOnlineBtn.classList.toggle('selected', !local);
+    this.dom.duoLocalBtn.setAttribute('aria-checked', local);
+    this.dom.duoOnlineBtn.setAttribute('aria-checked', !local);
+    this.dom.duoLocalSetup.classList.toggle('hidden', !local);
+    this.dom.duoOnlineSetup.classList.toggle('hidden', local);
+    this.dom.modeCaptionText.textContent = local
+      ? '2 giocatori, stesso telefono, 10 canzoni a turni alterni'
+      : '2 giocatori online, stesso turno: chi scrive prima vince il round';
+    this.updateStartButtonLabel();
+  }
+
+  handleOnlineNotReady(action) {
+    const code = this.dom.onlineRoomCodeInput.value.trim().toUpperCase();
+    this.dom.onlineStatusText.textContent = action === 'join' && code
+      ? `Codice ${code} salvato in mente: appena colleghiamo il backend, da qui entri nella stanza.`
+      : 'Struttura pronta: manca solo collegare il backend per stanze e classifiche online.';
+  }
+
+  renderArtistChips() {
+    this.dom.artistChips.innerHTML = '';
+    ARTIST_MODES.forEach(artist => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'artist-chip';
+      btn.textContent = artist;
+      btn.dataset.artist = artist;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+      btn.addEventListener('click', () => this.selectArtist(artist));
+      this.dom.artistChips.appendChild(btn);
+    });
+  }
+
+  selectArtist(artist) {
+    this.selectedArtist = artist;
+    this.gameKind = 'artist';
+    this.selectedCategory = {
+      id: `artist-${this.normalizeString(artist)}`,
+      name: artist,
+      icon: '🎤',
+      description: `Solo brani di ${artist}`,
+      artistOnly: artist,
+      searchQueries: [artist],
+      featuredArtists: [artist],
+      tracks: this.allKnownTracks.filter(t => isArtistMatchGlobal(artist, t.artist))
+    };
+    document.querySelectorAll('.artist-chip').forEach(chip => {
+      const active = chip.dataset.artist === artist;
+      chip.classList.toggle('selected', active);
+      chip.setAttribute('aria-checked', active);
+    });
+    document.querySelectorAll('.category-card-item').forEach(item => item.classList.remove('selected'));
+    this.updateStartButtonLabel();
+  }
+
+  refreshDailyCard() {
+    const today = this.todayKey();
+    const result = this.dailyResults[today];
+    this.dom.dailyTitle.textContent = `Le 10 canzoni del ${this.dateLabel(today)}`;
+    if (result) {
+      this.dom.dailySubtitle.textContent = `Fatta: ${result.score}/1000 punti, ${result.guessed}/10 indovinate. Serie: ${this.stats.dailyStreak || 0} giorni.`;
+      this.dom.btnDailyGame.textContent = 'Rigioca (non conta)';
+      this.dom.btnDailyShareHome.classList.remove('hidden');
+    } else {
+      this.dom.dailySubtitle.textContent = 'Stesse canzoni per tutti. Un tentativo che conta, poi puoi rigiocarla per allenarti.';
+      this.dom.btnDailyGame.textContent = 'Gioca oggi';
+      this.dom.btnDailyShareHome.classList.add('hidden');
+    }
+  }
+
+  renderProfileAvatar() {
+    const name = (this.profile.name || '').trim();
+    this.dom.profileAvatar.textContent = name ? name[0].toUpperCase() : '🎵';
+  }
+
+  strongestArtist() {
+    const entries = Object.entries(this.stats.artistStats || {})
+      .map(([artist, value]) => ({ artist, ...value }))
+      .filter(v => v.played >= 3)
+      .sort((a, b) => (b.guessed / b.played) - (a.guessed / a.played) || b.guessed - a.guessed);
+    return entries[0] || null;
+  }
+
+  renderProfile() {
+    if (!this.dom.profileNameInput) return;
+    if (document.activeElement !== this.dom.profileNameInput) {
+      this.dom.profileNameInput.value = this.profile.name || '';
+    }
+    this.renderProfileAvatar();
+    const accuracy = this.stats.songs ? Math.round((this.stats.guessed / this.stats.songs) * 100) : 0;
+    const firstTryPct = this.stats.songs ? Math.round((this.stats.firstTry / this.stats.songs) * 100) : 0;
+    const cards = [
+      [this.stats.bestScore || 0, 'Record punti'],
+      [this.stats.games || 0, 'Partite'],
+      [`${accuracy}%`, 'Indovinate'],
+      [`${firstTryPct}%`, 'Al primo tentativo'],
+      [this.stats.dailyStreak || 0, 'Serie giornaliera'],
+      [this.stats.bestDailyStreak || 0, 'Serie migliore']
+    ];
+    this.dom.profileStatsGrid.innerHTML = cards.map(([value, label]) =>
+      `<div class="profile-stat"><strong>${this.escapeHTML(String(value))}</strong><span>${this.escapeHTML(label)}</span></div>`
+    ).join('');
+    const strongest = this.strongestArtist();
+    this.dom.profileStrongestArtist.textContent = strongest
+      ? `${strongest.artist}: ${strongest.guessed}/${strongest.played} indovinate (${Math.round((strongest.guessed / strongest.played) * 100)}%).`
+      : 'Gioca qualche partita e te lo dico.';
+  }
+
+  leaderboardRow(rank, title, subtitle, score) {
+    return `<div class="leaderboard-row">
+      <div class="leaderboard-rank">${rank}</div>
+      <div class="leaderboard-main"><strong>${this.escapeHTML(title)}</strong><span>${this.escapeHTML(subtitle)}</span></div>
+      <div class="leaderboard-score">${this.escapeHTML(String(score))}</div>
+    </div>`;
+  }
+
+  renderLeaderboard() {
+    if (!this.dom.leaderboardBody) return;
+    const tab = this.leaderboardTab;
+    if (tab === 'online') {
+      this.dom.leaderboardBody.innerHTML = `<div class="online-leaderboard-card">
+        <strong>Classifiche online in arrivo</strong>
+        Arriveranno insieme alle stanze 1v1: stessa canzone, stesso turno, chi scrive prima la risposta giusta prende i punti.
+        <div class="scope-pills"><span>Globale</span><span>Amici</span><span>Settimanale</span><span>Sfida giornaliera</span><span>1v1 Online</span></div>
+      </div>`;
+      return;
+    }
+    if (tab === 'daily') {
+      const entries = Core.sortLeaderboard(this.leaderboard.daily || [], 20);
+      this.dom.leaderboardBody.innerHTML = entries.length
+        ? `<div class="leaderboard-list">${entries.map((e, i) => this.leaderboardRow(i + 1, `Sfida del ${this.dateLabel(e.dateKey)}`, `${e.guessed}/${e.total} indovinate · ${e.playerName}`, `${e.score} pt`)).join('')}</div>`
+        : '<div class="empty-state"><strong>Nessuna sfida giornaliera ancora</strong>Gioca quella di oggi dalla Home e comparirà qui.</div>';
+      return;
+    }
+    if (tab === 'duo') {
+      const standings = Core.aggregateDuoStandings(this.leaderboard.duoMatches || []);
+      this.dom.leaderboardBody.innerHTML = standings.length
+        ? `<div class="leaderboard-list">${standings.map((e, i) => this.leaderboardRow(i + 1, e.name, `${e.wins} vittorie · ${e.draws} pareggi · ${e.played} partite · ${e.guessed} indovinate`, `${e.points} pt`)).join('')}</div>`
+        : '<div class="empty-state"><strong>Nessuna sfida 1v1 locale ancora</strong>Gioca una partita a turni sullo stesso telefono e qui vedrai vittorie e punti.</div>';
+      return;
+    }
+    const entries = Core.sortLeaderboard(this.leaderboard.personal || [], 20);
+    this.dom.leaderboardBody.innerHTML = entries.length
+      ? `<div class="leaderboard-list">${entries.map((e, i) => this.leaderboardRow(i + 1, `${e.score} punti · ${e.categoryName || e.categoryId}`, `${e.guessed}/${e.total} indovinate · ${Core.DIFFICULTIES[e.difficulty]?.label || e.difficulty} · ${new Date(e.createdAt).toLocaleDateString('it-IT')}`, `#${i + 1}`)).join('')}</div>`
+      : '<div class="empty-state"><strong>Nessun record ancora</strong>Finisci una partita in singolo e la classifica personale parte da lì.</div>';
   }
 
   setGameMode(mode) {
     this.gameMode = mode;
-    if (mode === 'solo') {
-      this.dom.modeSoloBtn.classList.add('active');
-      this.dom.modeDuoBtn.classList.remove('active');
-      this.dom.modeCaptionText.textContent = "10 canzoni per battere il tuo record personale";
+    const solo = mode === 'solo';
+    this.dom.modeSoloBtn.classList.toggle('active', solo);
+    this.dom.modeDuoBtn.classList.toggle('active', !solo);
+    this.dom.duoTypePanel.classList.toggle('hidden', solo);
+    if (solo) {
+      this.dom.modeCaptionText.textContent = '10 canzoni per battere il tuo record personale';
       this.dom.turnBanner.classList.add('hidden');
       this.setTheme('player-a');
     } else {
-      this.dom.modeDuoBtn.classList.add('active');
-      this.dom.modeSoloBtn.classList.remove('active');
-      this.dom.modeCaptionText.textContent = "10 canzoni a turni alterni: 5 per Player A, 5 per Player B!";
-      this.dom.turnBanner.classList.remove('hidden');
+      this.setDuoType(this.duoType || 'local');
     }
+    this.updateStartButtonLabel();
   }
 
   setTheme(themeName) {
@@ -1108,6 +1577,12 @@ class SpotiGuessApp {
 
   selectCategory(category) {
     this.selectedCategory = category;
+    this.selectedArtist = null;
+    if (this.gameKind === 'artist') this.gameKind = 'standard';
+    document.querySelectorAll('.artist-chip').forEach(chip => {
+      chip.classList.remove('selected');
+      chip.setAttribute('aria-checked', 'false');
+    });
     
     // Rimuovi selezione card spotify se attiva
     const spotifyCard = document.querySelector('.spotify-card');
@@ -1124,7 +1599,13 @@ class SpotiGuessApp {
   }
 
   updateStartButtonLabel() {
-    this.dom.btnStartLabel.textContent = `Gioca ${this.selectedCategory.name}`;
+    if (!this.dom.btnStartLabel) return;
+    if (this.gameMode === 'duo' && this.duoType === 'online') {
+      this.dom.btnStartLabel.textContent = 'Online in arrivo';
+      return;
+    }
+    const prefix = this.gameMode === 'duo' ? 'Sfida 1v1 · ' : 'Gioca ';
+    this.dom.btnStartLabel.textContent = `${prefix}${this.selectedCategory.name}`;
   }
 
   openCustomPlaylistModal(suggestedTitle = '', prefilledTracks = '') {
@@ -1579,93 +2060,175 @@ class SpotiGuessApp {
     return candidates;
   }
 
-  async startNewGame() {
+  async fetchArtistTracks(artist) {
+    const candidates = [];
+    try {
+      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(artist)}&entity=song&limit=50&country=IT`;
+      const ctrl = new AbortController();
+      const timeout = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(timeout);
+      if (res.ok) {
+        const data = await res.json();
+        (data.results || []).forEach(item => {
+          if (!item.previewUrl || !item.trackName || !isArtistMatchGlobal(artist, item.artistName)) return;
+          const track = {
+            id: `artist_${item.trackId}`,
+            title: item.trackName,
+            artist: item.artistName,
+            year: item.releaseDate ? String(new Date(item.releaseDate).getFullYear()) : '',
+            previewUrl: item.previewUrl,
+            artworkUrl: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : item.artworkUrl60,
+            isDynamic: true
+          };
+          candidates.push(track);
+          this.audioEngine.cache.set(track.id, { ...track });
+        });
+      }
+    } catch (e) {}
+
+    if (Core.uniqueTracks(candidates).length < TOTAL_SONGS_PER_GAME) {
+      try {
+        const dz = await fetchDeezerSearchList(artist, 25);
+        dz.filter(item => item.previewUrl && isArtistMatchGlobal(artist, item.artist)).forEach(item => {
+          candidates.push({ ...item, id: `artist_${item.id}` });
+        });
+      } catch (e) {}
+    }
+    return Core.uniqueTracks(candidates);
+  }
+
+  async startDailyGame() {
+    const today = this.todayKey();
+    this.gameMode = 'solo';
+    this.setGameMode('solo');
+    this.gameKind = 'daily';
+    this.dailyDateKey = today;
+    this.dailyScored = !this.dailyResults[today];
+    this.selectedArtist = null;
+    this.selectedCategory = {
+      id: `daily-${today}`,
+      name: `Sfida del ${this.dateLabel(today)}`,
+      icon: '📅',
+      description: 'Stesse 10 canzoni per tutti',
+      tracks: Core.pickDailyTracks(this.allKnownTracks, today, TOTAL_SONGS_PER_GAME),
+      isDaily: true
+    };
+    await this.startNewGame({ daily: true });
+  }
+
+  markTrackPlayed(track) {
+    const key = Core.trackKey(track);
+    if (!key) return;
+    this.playedTrackKeys = [key, ...this.playedTrackKeys.filter(k => k !== key)].slice(0, 300);
+    this.saveJSON(STORAGE_KEYS.playedTracks, this.playedTrackKeys);
+  }
+
+  async startNewGame(options = {}) {
     this.audioEngine.stopPlayback();
 
-    // Se l'utente ha incollato un link Spotify nell'input che non è ancora stato caricato:
+    if (this.gameMode === 'duo' && this.duoType === 'online') {
+      this.handleOnlineNotReady('create');
+      this.dom.onlineStatusText.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
     const spotifyUrlInInput = this.dom.spotifyUrlInput ? this.dom.spotifyUrlInput.value.trim() : '';
-    if (spotifyUrlInInput && spotifyUrlInInput.includes('spotify.com/playlist') && (!this.selectedCategory.isCustom || this.selectedCategory.spotifyUrl !== spotifyUrlInInput)) {
+    if (!options.daily && spotifyUrlInInput && spotifyUrlInInput.includes('spotify.com/playlist') && (!this.selectedCategory.isCustom || this.selectedCategory.spotifyUrl !== spotifyUrlInInput)) {
       await this.handleSpotifyLinkLoad();
       return;
     }
 
+    if (!options.daily) {
+      if (this.selectedCategory.isCustom) this.gameKind = 'standard';
+      else if (this.selectedCategory.artistOnly) this.gameKind = 'artist';
+      else if (this.gameKind !== 'daily') this.gameKind = 'standard';
+      // Rigiocare la sfida dai risultati resta sfida, ma non conta più.
+      if (this.gameKind === 'daily') this.dailyScored = false;
+    }
+
+    this.playerNames = {
+      a: (this.dom.playerANameInput.value || '').trim() || this.profile.name || 'Giocatore A',
+      b: (this.dom.playerBNameInput.value || '').trim() || 'Giocatore B'
+    };
+    if (this.playerNames.a === 'Giocatore A' && this.profile.name) this.playerNames.a = this.profile.name;
+
     const originalBtnText = this.dom.btnStartLabel.textContent;
-    this.dom.btnStartLabel.textContent = "Preparazione partita...";
+    this.dom.btnStartLabel.textContent = 'Preparazione partita...';
+    this.dom.btnStartGame.setAttribute('disabled', 'true');
 
     try {
-      if (this.selectedCategory.isCustom) {
-        // PLAYLIST PERSONALIZZATA O SPOTIFY:
-        // Usa RIGOROSAMENTE ED ESCLUSIVAMENTE le canzoni della playlist utente!
-        // NON mescolare MAI con generi esterni o brani estranei!
-        // Deduplica rigorosamente per garantire che ogni canzone sia unica nella partita
-        const uniquePool = [];
-        const seen = new Set();
-        (this.selectedCategory.tracks || []).forEach(tr => {
-          const key = this.normalizeString(tr.title);
-          if (!seen.has(key)) {
-            seen.add(key);
-            uniquePool.push(tr);
-          }
-        });
-        this.playlist = this.shuffleArray(uniquePool);
-        this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, this.playlist.length);
-        this.playlist = this.playlist.slice(0, this.totalSongsInGame);
+      let pool = [];
+      if (this.gameKind === 'daily') {
+        // Niente anti-ripetizione personale: devono essere uguali per tutti.
+        pool = [...this.selectedCategory.tracks];
+        // Riserve deterministiche nel caso un'anteprima non si trovi.
+        const dailyKeys = new Set(pool.map(t => Core.trackKey(t)));
+        const reserves = Core.pickDailyTracks(
+          this.allKnownTracks.filter(t => !dailyKeys.has(Core.trackKey(t))),
+          `${this.dailyDateKey}-reserve`,
+          10
+        );
+        this.playlist = pool.slice(0, TOTAL_SONGS_PER_GAME);
+        this.reservePool = reserves;
+        this.totalSongsInGame = this.playlist.length;
+      } else if (this.selectedCategory.isCustom) {
+        pool = Core.uniqueTracks(this.selectedCategory.tracks || []);
+        const ordered = Core.pickFreshTracks(pool, this.playedTrackKeys, pool.length);
+        this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
+        this.playlist = ordered.slice(0, this.totalSongsInGame);
+        this.reservePool = ordered.slice(this.totalSongsInGame);
+      } else if (this.gameKind === 'artist') {
+        const artistTracks = await this.fetchArtistTracks(this.selectedCategory.artistOnly);
+        pool = Core.uniqueTracks([...artistTracks, ...(this.selectedCategory.tracks || [])]);
+        const ordered = Core.pickFreshTracks(pool, this.playedTrackKeys, Math.max(TOTAL_SONGS_PER_GAME, pool.length));
+        this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
+        this.playlist = ordered.slice(0, this.totalSongsInGame);
+        this.reservePool = ordered.slice(this.totalSongsInGame);
       } else {
-        // CATEGORIA STANDARD PREDEFINITA:
-        // 1. Estrai un pool fresco e dinamico da Apple Music / iTunes
         const dynamicTracks = await this.fetchDynamicTracksForCategory(this.selectedCategory);
-
-        // 2. Combina con le tracce base della categoria
-        const combinedPool = [...this.selectedCategory.tracks, ...dynamicTracks];
-
-        // 3. Deduplica per titolo normalizzato
-        const uniquePool = [];
-        const seen = new Set();
-        combinedPool.forEach(tr => {
-          const key = this.normalizeString(tr.title);
-          if (!seen.has(key)) {
-            seen.add(key);
-            uniquePool.push(tr);
-          }
-        });
-
-        // 4. Mescola completamente e prendi 10 canzoni uniche
-        this.totalSongsInGame = TOTAL_SONGS_PER_GAME;
-        this.playlist = this.shuffleArray(uniquePool).slice(0, TOTAL_SONGS_PER_GAME);
-
-        // Se necessario, completa dal catalogo generale
-        if (this.playlist.length < TOTAL_SONGS_PER_GAME) {
-          const extra = this.shuffleArray(this.allKnownTracks).filter(t => !this.playlist.some(p => this.normalizeString(p.title) === this.normalizeString(t.title)));
-          this.playlist = this.playlist.concat(extra.slice(0, TOTAL_SONGS_PER_GAME - this.playlist.length));
+        pool = Core.uniqueTracks([...(this.selectedCategory.tracks || []), ...dynamicTracks]);
+        let ordered = Core.pickFreshTracks(pool, this.playedTrackKeys, Math.max(30, pool.length));
+        if (ordered.length < TOTAL_SONGS_PER_GAME) {
+          const extra = Core.pickFreshTracks(this.allKnownTracks, this.playedTrackKeys, 30)
+            .filter(t => !ordered.some(o => Core.trackKey(o) === Core.trackKey(t)));
+          ordered = [...ordered, ...extra];
         }
+        this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
+        this.playlist = ordered.slice(0, this.totalSongsInGame);
+        this.reservePool = ordered.slice(this.totalSongsInGame);
       }
 
-      // Aggiorna l'elenco delle canzoni note per l'autocomplete
       this.playlist.forEach(tr => {
-        if (!this.allKnownTracks.some(k => this.normalizeString(k.title) === this.normalizeString(tr.title))) {
+        if (!this.allKnownTracks.some(k => Core.trackKey(k) === Core.trackKey(tr))) {
           this.allKnownTracks.push(tr);
         }
       });
-
     } catch (e) {
-      console.warn("Fallback to baseline tracks:", e);
-      const pool = [...this.selectedCategory.tracks];
-      this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, pool.length);
-      this.playlist = this.shuffleArray(pool).slice(0, this.totalSongsInGame);
+      console.warn('Fallback to baseline tracks:', e);
+      const pool = Core.uniqueTracks(this.selectedCategory.tracks || this.allKnownTracks);
+      const ordered = this.gameKind === 'daily' ? pool : Core.pickFreshTracks(pool, this.playedTrackKeys, pool.length);
+      this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
+      this.playlist = ordered.slice(0, this.totalSongsInGame);
+      this.reservePool = ordered.slice(this.totalSongsInGame);
     } finally {
       this.dom.btnStartLabel.textContent = originalBtnText;
+      this.dom.btnStartGame.removeAttribute('disabled');
+      this.updateStartButtonLabel();
     }
 
-    // Reset punteggi
+    if (!this.playlist.length) {
+      alert('Non ho trovato brani con anteprima per questa scelta. Controlla la connessione e riprova.');
+      return;
+    }
+
     this.currentSongIndex = 0;
     this.soloScore = 0;
     this.history = [];
-    this.duoState = {
-      scoreA: 0,
-      scoreB: 0,
-      historyA: [],
-      historyB: []
-    };
+    this.streaks = { solo: 0, a: 0, b: 0 };
+    this.tiebreakExtensions = 0;
+    this.resultRecorded = false;
+    this.duoState = { scoreA: 0, scoreB: 0, historyA: [], historyB: [] };
 
     this.showScreen('game');
     this.setupTurnUI();
@@ -1680,30 +2243,22 @@ class SpotiGuessApp {
 
   setupTurnUI() {
     const player = this.getCurrentPlayer();
-    
     if (this.gameMode === 'solo') {
       this.setTheme('player-a');
       this.dom.turnBanner.classList.add('hidden');
       this.dom.scoreValText.textContent = this.soloScore;
     } else {
-      if (player === 'player-a') {
-        this.setTheme('player-a');
-        this.dom.turnBanner.classList.remove('hidden');
-        this.dom.turnBannerText.textContent = "Turno di: Giocatore A";
-        this.dom.scoreValText.textContent = this.duoState.scoreA;
-      } else {
-        this.setTheme('player-b');
-        this.dom.turnBanner.classList.remove('hidden');
-        this.dom.turnBannerText.textContent = "Turno di: Giocatore B";
-        this.dom.scoreValText.textContent = this.duoState.scoreB;
-      }
+      const isA = player === 'player-a';
+      this.setTheme(isA ? 'player-a' : 'player-b');
+      this.dom.turnBanner.classList.remove('hidden');
+      this.dom.turnBannerText.textContent = `Turno di: ${isA ? this.playerNames.a : this.playerNames.b}`;
+      this.dom.scoreValText.textContent = isA ? this.duoState.scoreA : this.duoState.scoreB;
     }
-
     this.dom.gameCategoryTitle.textContent = this.selectedCategory.name;
     this.dom.gameSongCounter.textContent = `Canzone ${this.currentSongIndex + 1} di ${this.totalSongsInGame || TOTAL_SONGS_PER_GAME}`;
   }
 
-  async loadActiveSong() {
+  async loadActiveSong(replacementCount = 0) {
     this.currentAttempt = 1;
     this.selectedGuess = null;
     this.clearSearchInput();
@@ -1711,42 +2266,79 @@ class SpotiGuessApp {
     this.resetPlayProgressUI();
 
     const currentTrack = this.playlist[this.currentSongIndex];
-    
-    // UI Reset della Mystery Card (Mockup 1)
+    if (!currentTrack) return;
+
     this.dom.cardGenrePill.textContent = this.selectedCategory.name;
-    this.dom.cardYearPill.textContent = "????";
-    this.dom.cardAttemptTitle.textContent = "TENTATIVO 1/6";
-    this.dom.mysterySongTitle.textContent = "Canzone Sconosciuta";
-    this.dom.mysteryArtistName.textContent = "Artista Sconosciuto";
+    // Anno sempre visibile, per scelta di Domenico, anche in Difficile.
+    this.dom.cardYearPill.textContent = currentTrack.year || 'Anno ?';
+    this.dom.cardAttemptTitle.textContent = 'TENTATIVO 1/6';
+    this.dom.mysterySongTitle.textContent = 'Canzone Sconosciuta';
+    this.dom.mysteryArtistName.textContent = 'Artista Sconosciuto';
     this.dom.mysteryCardElem.classList.remove('playing');
-
-    // Reset indicatori 6 tentativi
     this.renderAttemptSlots();
-
-    // Reset Play Button Info
     this.updatePlayIntervalUI();
+    this.renderMultipleChoices();
 
-    // Pre-carica i dati audio da Deezer/iTunes in background
     this.isLoadingSongData = true;
-    this.dom.playFeedbackStatus.textContent = "Caricamento audio...";
-    this.currentSongData = await this.audioEngine.fetchTrackDetails(currentTrack);
+    this.dom.playFeedbackStatus.textContent = replacementCount ? 'Audio non trovato: sostituisco il brano...' : 'Caricamento audio...';
+    let details = await this.audioEngine.fetchTrackDetails(currentTrack);
+    if (!details || !details.previewUrl) {
+      // Un secondo tentativo pulito, poi sostituzione senza perdere il round.
+      details = await this.audioEngine.fetchTrackDetails(currentTrack, true);
+    }
+    this.currentSongData = details;
     this.isLoadingSongData = false;
-    
-    // Pre-carica immediatamente il file audio in memoria
-    if (this.currentSongData && this.currentSongData.previewUrl) {
-      this.audioEngine.prepareTrack(this.currentSongData.previewUrl);
-      this.dom.playFeedbackStatus.textContent = "Tocca per ascoltare";
-      if (this.currentSongData.year) {
-        this.dom.cardYearPill.textContent = this.currentSongData.year;
+
+    if (!details || !details.previewUrl) {
+      const replacement = (this.reservePool || []).find(t =>
+        !this.playlist.some(p => Core.trackKey(p) === Core.trackKey(t))
+      );
+      if (replacement && replacementCount < 8) {
+        this.reservePool = this.reservePool.filter(t => Core.trackKey(t) !== Core.trackKey(replacement));
+        this.playlist[this.currentSongIndex] = replacement;
+        return this.loadActiveSong(replacementCount + 1);
       }
-    } else {
-      this.dom.playFeedbackStatus.textContent = "Audio non disponibile";
+      this.dom.playFeedbackStatus.textContent = 'Audio non disponibile: salta pure, non è colpa tua';
+      this.dom.cardYearPill.textContent = currentTrack.year || details?.year || 'Anno ?';
+      return;
     }
 
-    // Pre-carica anche la canzone successiva per performance istantanea su iPhone
+    this.audioEngine.prepareTrack(details.previewUrl);
+    this.dom.playFeedbackStatus.textContent = 'Tocca per ascoltare';
+    this.dom.cardYearPill.textContent = details.year || currentTrack.year || 'Anno ?';
+
     if (this.currentSongIndex + 1 < this.playlist.length) {
       this.audioEngine.fetchTrackDetails(this.playlist[this.currentSongIndex + 1]);
     }
+  }
+
+  renderMultipleChoices() {
+    const easy = this.currentSteps() && Core.DIFFICULTIES[this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty].multipleChoice;
+    this.dom.multipleChoiceBox.classList.toggle('hidden', !easy);
+    this.dom.guessInputSection.classList.toggle('hidden', Boolean(easy));
+    if (!easy) {
+      this.currentChoices = [];
+      this.dom.multipleChoiceBox.innerHTML = '';
+      return;
+    }
+    const current = this.playlist[this.currentSongIndex];
+    const pool = Core.uniqueTracks([...(this.selectedCategory.tracks || []), ...this.allKnownTracks, ...this.reservePool])
+      .filter(t => Core.trackKey(t) !== Core.trackKey(current));
+    const distractors = this.shuffleArray(pool).slice(0, 3);
+    this.currentChoices = this.shuffleArray([current, ...distractors]);
+    this.dom.multipleChoiceBox.innerHTML = '';
+    this.currentChoices.forEach(choice => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<strong>${this.escapeHTML(choice.title)}</strong><span>${this.escapeHTML(choice.artist)}${choice.year ? ` · ${this.escapeHTML(String(choice.year))}` : ''}</span>`;
+      btn.addEventListener('click', () => {
+        this.selectedGuess = choice;
+        this.dom.guessSearchInput.value = `${choice.title} - ${choice.artist}`;
+        this.handleSubmitGuess();
+      });
+      this.dom.multipleChoiceBox.appendChild(btn);
+    });
   }
 
   renderAttemptSlots() {
@@ -1766,7 +2358,7 @@ class SpotiGuessApp {
   }
 
   updatePlayIntervalUI() {
-    const currentStepConfig = TIME_STEPS[this.currentAttempt - 1];
+    const currentStepConfig = this.currentSteps()[this.currentAttempt - 1];
     this.dom.playTimeSecondsTag.textContent = currentStepConfig.label;
     this.dom.cardAttemptTitle.textContent = `TENTATIVO ${this.currentAttempt}/6`;
     this.resetPlayProgressUI();
@@ -1800,7 +2392,7 @@ class SpotiGuessApp {
       return;
     }
 
-    const currentStepConfig = TIME_STEPS[this.currentAttempt - 1];
+    const currentStepConfig = this.currentSteps()[this.currentAttempt - 1];
     const durationSeconds = currentStepConfig.seconds;
 
     // Aggiorna UI a stato "In riproduzione"
@@ -1877,7 +2469,17 @@ class SpotiGuessApp {
   }
 
   handleSearchInput(query) {
+    const difficulty = this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty;
+    if (difficulty === 'easy') return;
     const cleanQuery = query.trim();
+    if (difficulty === 'hard') {
+      // Difficile: si scrive a memoria, niente autocomplete.
+      this.dom.autocompleteDropdown.classList.add('hidden');
+      this.dom.btnClearSearch.classList.toggle('hidden', !cleanQuery);
+      if (cleanQuery.length >= 2) this.dom.btnSubmitGuess.removeAttribute('disabled');
+      else this.dom.btnSubmitGuess.setAttribute('disabled', 'true');
+      return;
+    }
     
     if (cleanQuery.length > 0) {
       this.dom.btnClearSearch.classList.remove('hidden');
@@ -2038,7 +2640,7 @@ class SpotiGuessApp {
         currentSlot.classList.add('correct');
       }
 
-      const pointsEarned = TIME_STEPS[this.currentAttempt - 1].points;
+      const pointsEarned = this.currentSteps()[this.currentAttempt - 1].points;
       this.finishSongRound(true, pointsEarned);
 
     } else {
@@ -2048,6 +2650,13 @@ class SpotiGuessApp {
         currentSlot.classList.remove('active');
         currentSlot.classList.add('wrong');
       }
+
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        if (btn.textContent.includes(guessToEvaluate.title)) {
+          btn.classList.add('wrong-choice');
+          btn.disabled = true;
+        }
+      });
 
       // Animazione scuotimento feedback visivo
       this.dom.mysteryCardElem.style.transform = 'translateX(-6px)';
@@ -2114,10 +2723,15 @@ class SpotiGuessApp {
   // ==========================================================================
   // SCHERMATA 3: RIVELAZIONE BRANO (Mockup 4)
   // ==========================================================================
-  finishSongRound(guessed, points) {
+  finishSongRound(guessed, basePoints) {
     const activeTrack = this.playlist[this.currentSongIndex];
     const player = this.getCurrentPlayer();
-    const timeUsed = TIME_STEPS[this.currentAttempt - 1].label;
+    const timeUsed = this.currentSteps()[this.currentAttempt - 1].label;
+    const streakKey = player === 'solo' ? 'solo' : (player === 'player-a' ? 'a' : 'b');
+    this.streaks[streakKey] = guessed ? (this.streaks[streakKey] || 0) + 1 : 0;
+    const bonus = guessed ? Core.streakBonus(this.streaks[streakKey]) : 0;
+    const points = basePoints + bonus;
+    this.markTrackPlayed(activeTrack);
 
     // Registra dati nel punteggio
     const roundData = {
@@ -2127,6 +2741,9 @@ class SpotiGuessApp {
       attemptsUsed: guessed ? this.currentAttempt : 6,
       timeUsed: timeUsed,
       points: points,
+      basePoints: basePoints,
+      streakBonus: bonus,
+      streak: this.streaks[streakKey],
       player: player
     };
 
@@ -2147,6 +2764,8 @@ class SpotiGuessApp {
 
       // Mostra punteggi parziali 1 vs 1
       this.dom.revealDuoScores.classList.remove('hidden');
+      this.dom.duoRevealNameA.textContent = this.playerNames.a;
+      this.dom.duoRevealNameB.textContent = this.playerNames.b;
       this.dom.duoRevealPtsA.textContent = `${this.duoState.scoreA} pt`;
       this.dom.duoRevealPtsB.textContent = `${this.duoState.scoreB} pt`;
     }
@@ -2168,7 +2787,7 @@ class SpotiGuessApp {
       this.dom.revealStatusBanner.classList.remove('failed');
       this.dom.revealIconCircle.innerHTML = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
       this.dom.revealHeadline.textContent = "Fantastico!";
-      this.dom.revealSubtitle.textContent = `+${roundData.points} Punti guadagnati`;
+      this.dom.revealSubtitle.textContent = roundData.streakBonus ? `+${roundData.points} punti (bonus serie +${roundData.streakBonus})` : `+${roundData.points} Punti guadagnati`;
     } else {
       this.dom.revealStatusBanner.classList.add('failed');
       this.dom.revealIconCircle.innerHTML = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
@@ -2205,22 +2824,33 @@ class SpotiGuessApp {
 
   handleNextSongTap() {
     this.audioEngine.stopPlayback();
-
     const totalCount = this.totalSongsInGame || TOTAL_SONGS_PER_GAME;
     const isLastSong = this.currentSongIndex >= totalCount - 1;
+
     if (isLastSong) {
+      const tied = this.gameMode === 'duo' && this.duoState.scoreA === this.duoState.scoreB;
+      const reserves = (this.reservePool || []).filter(t => !this.playlist.some(p => Core.trackKey(p) === Core.trackKey(t)));
+      if (tied && this.tiebreakExtensions < 3 && reserves.length >= 2) {
+        // Spareggio equo: una canzone in più per ciascuno.
+        this.tiebreakExtensions++;
+        this.playlist.push(reserves[0], reserves[1]);
+        this.reservePool = this.reservePool.filter(t => ![reserves[0], reserves[1]].some(r => Core.trackKey(r) === Core.trackKey(t)));
+        this.totalSongsInGame += 2;
+        this.currentSongIndex++;
+        const nextPlayer = this.getCurrentPlayer();
+        this.dom.modalNextPlayerName.textContent = nextPlayer === 'player-a' ? this.playerNames.a : this.playerNames.b;
+        this.showScreen('game');
+        this.dom.modalPassPlay.classList.remove('hidden');
+        return;
+      }
       this.showFinalResults();
       return;
     }
 
-    // Incrementa canzone
     this.currentSongIndex++;
-
-    // In 1 vs 1: Mostra schermata modale Pass & Play
     if (this.gameMode === 'duo') {
       const nextPlayer = this.getCurrentPlayer();
-      const nextPlayerName = nextPlayer === 'player-a' ? 'Giocatore A' : 'Giocatore B';
-      this.dom.modalNextPlayerName.textContent = nextPlayerName;
+      this.dom.modalNextPlayerName.textContent = nextPlayer === 'player-a' ? this.playerNames.a : this.playerNames.b;
       this.showScreen('game');
       this.dom.modalPassPlay.classList.remove('hidden');
     } else {
@@ -2234,7 +2864,13 @@ class SpotiGuessApp {
   // SCHERMATA 4: RISULTATI FINALI
   // ==========================================================================
   showFinalResults() {
+    this.recordCompletedGame();
     this.showScreen('results');
+    this.dom.recapBoxTitle.textContent = `Riepilogo ${this.history.length} Canzoni`;
+    this.dom.btnReplayLabel.textContent = this.gameMode === 'duo'
+      ? 'Rivincita'
+      : (this.gameKind === 'daily' ? 'Rigioca sfida (non conta)' : 'Rigioca questa Categoria');
+    this.dom.btnShareResult.classList.toggle('hidden', this.gameKind !== 'daily');
 
     const totalCount = this.totalSongsInGame || TOTAL_SONGS_PER_GAME;
 
@@ -2270,6 +2906,8 @@ class SpotiGuessApp {
       const songsA = Math.ceil(totalCount / 2);
       const songsB = Math.floor(totalCount / 2);
 
+      this.dom.finalNamePlayerA.textContent = this.playerNames.a;
+      this.dom.finalNamePlayerB.textContent = this.playerNames.b;
       this.dom.finalPtsPlayerA.textContent = `${ptsA} pt`;
       this.dom.finalGuessedPlayerA.textContent = `${guessedA}/${songsA} Indovinate`;
 
@@ -2280,11 +2918,11 @@ class SpotiGuessApp {
       this.dom.cardPlayerBFinal.classList.remove('is-winner');
 
       if (ptsA > ptsB) {
-        this.dom.winnerName.textContent = "🏆 Vince Giocatore A!";
+        this.dom.winnerName.textContent = `🏆 Vince ${this.playerNames.a}!`;
         this.dom.winnerDetail.textContent = `Con un distacco di ${ptsA - ptsB} punti`;
         this.dom.cardPlayerAFinal.classList.add('is-winner');
       } else if (ptsB > ptsA) {
-        this.dom.winnerName.textContent = "🏆 Vince Giocatore B!";
+        this.dom.winnerName.textContent = `🏆 Vince ${this.playerNames.b}!`;
         this.dom.winnerDetail.textContent = `Con un distacco di ${ptsB - ptsA} punti`;
         this.dom.cardPlayerBFinal.classList.add('is-winner');
       } else {
@@ -2295,6 +2933,139 @@ class SpotiGuessApp {
 
     // Renderizza la lista delle 10 canzoni
     this.renderSongsRecapList();
+  }
+
+  recordCompletedGame() {
+    if (this.resultRecorded || !this.history.length) return;
+    this.resultRecorded = true;
+    const total = this.history.length;
+    const guessed = this.history.filter(h => h.guessed).length;
+    const firstTry = this.history.filter(h => h.guessed && h.attemptsUsed === 1).length;
+    const difficulty = this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty;
+    const playerName = this.profile.name || 'Giocatore';
+    const now = new Date().toISOString();
+    const clientResultId = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+    // Statistiche profilo: in 1v1 contano le canzoni giocate da entrambi.
+    this.stats.games = (this.stats.games || 0) + 1;
+    this.stats.songs = (this.stats.songs || 0) + total;
+    this.stats.guessed = (this.stats.guessed || 0) + guessed;
+    this.stats.firstTry = (this.stats.firstTry || 0) + firstTry;
+    this.history.forEach(h => {
+      const artist = h.song.artist || 'Artista sconosciuto';
+      const entry = this.stats.artistStats[artist] || { played: 0, guessed: 0, points: 0 };
+      entry.played++;
+      if (h.guessed) entry.guessed++;
+      entry.points += h.points || 0;
+      this.stats.artistStats[artist] = entry;
+    });
+
+    if (this.gameMode === 'solo') {
+      this.stats.totalPoints = (this.stats.totalPoints || 0) + this.soloScore;
+      this.stats.bestScore = Math.max(this.stats.bestScore || 0, this.soloScore);
+      const payload = Core.buildResultPayload({
+        clientResultId,
+        mode: this.gameKind === 'daily' ? 'daily' : 'solo',
+        scope: this.gameKind === 'daily' ? 'daily' : 'personal',
+        playerName,
+        score: this.soloScore,
+        guessed,
+        total,
+        difficulty,
+        categoryId: this.selectedCategory.id,
+        categoryName: this.selectedCategory.name,
+        dateKey: this.gameKind === 'daily' ? this.dailyDateKey : null,
+        createdAt: now
+      });
+      if (this.gameKind === 'daily' && this.dailyScored) {
+        const streak = Core.nextDailyStreak(this.stats, this.dailyDateKey);
+        this.stats.dailyStreak = streak;
+        this.stats.bestDailyStreak = Math.max(this.stats.bestDailyStreak || 0, streak);
+        this.stats.lastDailyDate = this.dailyDateKey;
+        this.dailyResults[this.dailyDateKey] = {
+          ...payload,
+          history: this.history.map(h => ({ guessed: h.guessed, attemptsUsed: h.attemptsUsed, points: h.points }))
+        };
+        this.leaderboard.daily = [payload, ...(this.leaderboard.daily || []).filter(e => e.dateKey !== this.dailyDateKey)].slice(0, 60);
+        this.saveJSON(STORAGE_KEYS.dailyResults, this.dailyResults);
+      } else if (this.gameKind !== 'daily') {
+        this.leaderboard.personal = [payload, ...(this.leaderboard.personal || [])].slice(0, 60);
+      }
+    } else {
+      const guessedA = this.duoState.historyA.filter(h => h.guessed).length;
+      const guessedB = this.duoState.historyB.filter(h => h.guessed).length;
+      this.leaderboard.duoMatches = [{
+        clientResultId,
+        mode: 'duo-local',
+        playerA: this.playerNames.a,
+        playerB: this.playerNames.b,
+        scoreA: this.duoState.scoreA,
+        scoreB: this.duoState.scoreB,
+        guessedA,
+        guessedB,
+        total,
+        difficulty,
+        categoryId: this.selectedCategory.id,
+        categoryName: this.selectedCategory.name,
+        createdAt: now,
+        // Predisposizione online: stessa forma che invierà la stanza 1v1.
+        onlinePayload: Core.buildResultPayload({
+          clientResultId,
+          mode: 'duo-local',
+          scope: 'friends',
+          playerName: this.playerNames.a,
+          score: this.duoState.scoreA,
+          guessed: guessedA,
+          total: this.duoState.historyA.length,
+          difficulty,
+          categoryId: this.selectedCategory.id,
+          categoryName: this.selectedCategory.name,
+          createdAt: now
+        })
+      }, ...(this.leaderboard.duoMatches || [])].slice(0, 60);
+    }
+
+    this.saveJSON(STORAGE_KEYS.stats, this.stats);
+    this.saveJSON(STORAGE_KEYS.leaderboard, this.leaderboard);
+    this.refreshDailyCard();
+    this.renderProfile();
+    this.renderLeaderboard();
+  }
+
+  dailySharePayload() {
+    const today = this.dailyDateKey || this.todayKey();
+    const saved = this.dailyResults[today];
+    const history = this.gameKind === 'daily' && this.history.length
+      ? this.history
+      : (saved?.history || []);
+    const score = this.gameKind === 'daily' && this.history.length ? this.soloScore : (saved?.score || 0);
+    return Core.dailyShareText({
+      dateLabel: this.dateLabel(today),
+      score,
+      maxScore: 1000,
+      history,
+      url: location.href.split('#')[0]
+    });
+  }
+
+  async shareText(text) {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'SpotiGuess', text });
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  }
+
+  shareDailyResult() {
+    this.shareText(this.dailySharePayload());
+  }
+
+  shareCurrentResult() {
+    if (this.gameKind === 'daily') this.shareDailyResult();
   }
 
   renderSongsRecapList() {
@@ -2308,8 +3079,8 @@ class SpotiGuessApp {
         ? `<div class="recap-status-icon success">✓</div>` 
         : `<div class="recap-status-icon fail">✕</div>`;
 
-      const playerTag = this.gameMode === 'duo' 
-        ? `<span style="font-size: 0.68rem; font-weight: 700; color: ${h.player === 'player-a' ? 'var(--player-a-color)' : 'var(--player-b-color)'}">[P${h.player === 'player-a' ? 'A' : 'B'}] </span>`
+      const playerTag = this.gameMode === 'duo'
+        ? `<span style="font-size: 0.68rem; font-weight: 700; color: ${h.player === 'player-a' ? 'var(--player-a-color)' : 'var(--player-b-color)'}">[${this.escapeHTML(h.player === 'player-a' ? this.playerNames.a : this.playerNames.b)}] </span>`
         : '';
 
       row.innerHTML = `
