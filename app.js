@@ -2254,64 +2254,21 @@ class SpotiGuessApp {
    * Alterna artisti famosi del genere e ricerche tematiche, garantendo varietà infinita.
    */
   async fetchDynamicTracksForCategory(category) {
+    // Solo artisti della categoria: niente ricerche di genere libere, che
+    // Apple riempie con brani a caso (Tony Boy e Battisti in "Napoli").
+    const featured = category.featuredArtists || [];
+    if (!featured.length) return [];
+    const selected = this.shuffleArray(featured).slice(0, Math.min(4, featured.length));
+    const sets = await Promise.all(selected.map(artist =>
+      this.fetchArtistTracks(artist).catch(() => [])
+    ));
     const candidates = [];
-
-    try {
-      // 1. Seleziona fino a 2 artisti casuali dal pool di artisti di questa categoria
-      const artistsPool = category.featuredArtists || [];
-      const selectedArtists = this.shuffleArray(artistsPool).slice(0, 2);
-
-      // 2. Seleziona 1 query di genere casuale
-      const queriesPool = category.searchQueries || [category.name];
-      const selectedQuery = queriesPool[Math.floor(Math.random() * queriesPool.length)];
-
-      const searchTerms = [...selectedArtists, selectedQuery];
-
-      // Esegui fetch parallele su iTunes Music Italia (country=IT)
-      const promises = searchTerms.map(term =>
-        fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=25&country=IT`)
-          .then(r => r.ok ? r.json() : { results: [] })
-          .catch(() => ({ results: [] }))
-      );
-
-      const resultsSets = await Promise.all(promises);
-
-      resultsSets.forEach(dataset => {
-        if (dataset.results) {
-          dataset.results.forEach(item => {
-            if (item.previewUrl && item.trackName && item.artistName) {
-              const hdArtwork = item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : item.artworkUrl60;
-              const year = item.releaseDate ? String(new Date(item.releaseDate).getFullYear()) : '2023';
-
-              const trackObj = {
-                id: `dynamic_${item.trackId}`,
-                title: item.trackName,
-                artist: item.artistName,
-                year: year,
-                previewUrl: item.previewUrl,
-                artworkUrl: hdArtwork,
-                isDynamic: true
-              };
-
-              candidates.push(trackObj);
-
-              // Salva subito in cache audio per riproduzione a latenza zero
-              this.audioEngine.cache.set(trackObj.id, {
-                previewUrl: item.previewUrl,
-                artworkUrl: hdArtwork,
-                year: year,
-                title: item.trackName,
-                artist: item.artistName
-              });
-            }
-          });
-        }
-      });
-    } catch (err) {
-      console.warn("Dynamic songs fetch fallback:", err);
-    }
-
-    return candidates;
+    sets.forEach((tracks, i) => {
+      (tracks || [])
+        .filter(t => isArtistMatchGlobal(selected[i], t.artist))
+        .forEach(t => candidates.push(t));
+    });
+    return Core.uniqueTracks(candidates);
   }
 
   async fetchArtistTracks(artist) {
@@ -2492,11 +2449,7 @@ class SpotiGuessApp {
         const dynamicTracks = await this.fetchDynamicTracksForCategory(this.selectedCategory);
         pool = Core.uniqueTracks([...(this.selectedCategory.tracks || []), ...dynamicTracks]);
         let ordered = Core.pickFreshTracks(pool, this.playedTrackKeys, Math.max(30, pool.length));
-        if (ordered.length < TOTAL_SONGS_PER_GAME) {
-          const extra = Core.pickFreshTracks(this.allKnownTracks, this.playedTrackKeys, 30)
-            .filter(t => !ordered.some(o => Core.trackKey(o) === Core.trackKey(t)));
-          ordered = [...ordered, ...extra];
-        }
+        // Mai riempire con brani fuori categoria: meglio solo quelli veri.
         this.totalSongsInGame = Math.min(TOTAL_SONGS_PER_GAME, ordered.length);
         this.playlist = ordered.slice(0, this.totalSongsInGame);
         this.reservePool = ordered.slice(this.totalSongsInGame);
