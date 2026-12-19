@@ -1253,7 +1253,21 @@ class SpotiGuessApp {
   registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     if (!window.isSecureContext && location.hostname !== 'localhost') return;
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Nuova versione attiva: ricarica una sola volta per usarla subito.
+      if (!hadController || reloading) return;
+      reloading = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(registration => {
+      const checkForUpdate = () => registration.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForUpdate();
+      });
+      window.addEventListener('online', checkForUpdate);
+    }).catch(() => {});
   }
 
   loadJSON(key, fallback) {
