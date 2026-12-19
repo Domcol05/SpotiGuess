@@ -2884,7 +2884,7 @@ class SpotiGuessApp {
     this.dom.btnReplayLabel.textContent = this.gameMode === 'duo'
       ? 'Rivincita'
       : (this.gameKind === 'daily' ? 'Rigioca sfida (non conta)' : 'Rigioca questa Categoria');
-    this.dom.btnShareResult.classList.toggle('hidden', this.gameKind !== 'daily');
+    this.dom.btnShareResult.classList.remove('hidden');
 
     const totalCount = this.totalSongsInGame || TOTAL_SONGS_PER_GAME;
 
@@ -3074,12 +3074,183 @@ class SpotiGuessApp {
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
+  // Foto risultato: giornaliera anti-spoiler (niente titoli), altre modalità con riepilogo.
+  resultImageData() {
+    const diffLabel = { easy: 'Facile', normal: 'Normale', hard: 'Difficile' }[this.difficulty] || 'Normale';
+    if (this.gameMode === 'duo') {
+      const ptsA = this.duoState.scoreA, ptsB = this.duoState.scoreB;
+      return {
+        kind: 'duo', title: '1 vs 1 Locale',
+        subtitle: `${this.selectedCategory.name} · ${diffLabel}`,
+        headline: ptsA === ptsB ? 'Pareggio!' : `Vince ${ptsA > ptsB ? this.playerNames.a : this.playerNames.b}!`,
+        players: [
+          { name: this.playerNames.a, score: ptsA, guessed: this.duoState.historyA.filter(h => h.guessed).length, total: this.duoState.historyA.length, color: '#22c55e' },
+          { name: this.playerNames.b, score: ptsB, guessed: this.duoState.historyB.filter(h => h.guessed).length, total: this.duoState.historyB.length, color: '#a855f7' }
+        ],
+        history: this.history
+      };
+    }
+    if (this.gameKind === 'daily') {
+      const today = this.dailyDateKey || this.todayKey();
+      const saved = this.dailyResults[today];
+      const current = this.history.length && this.dailyDateKey === today;
+      const history = current ? this.history : (saved?.history || []);
+      return {
+        kind: 'daily', title: 'Sfida giornaliera', subtitle: this.dateLabel(today),
+        score: current ? this.soloScore : (saved?.score || 0), maxScore: 1000,
+        guessed: history.filter(h => h.guessed).length, total: history.length || 10,
+        streak: this.stats.dailyStreak || 0, history
+      };
+    }
+    const total = this.history.length;
+    const guessed = this.history.filter(h => h.guessed).length;
+    return {
+      kind: 'solo',
+      title: this.gameKind === 'artist' && this.selectedArtist ? `Modalità Artista` : this.selectedCategory.name,
+      subtitle: `${this.gameKind === 'artist' && this.selectedArtist ? this.selectedArtist + ' · ' : ''}${diffLabel}`,
+      score: this.soloScore, guessed, total, history: this.history
+    };
+  }
+
+  drawResultImage(data) {
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const rr = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+    const fit = (text, maxW) => {
+      let t = String(text || '');
+      while (t.length > 4 && ctx.measureText(t).width > maxW) t = t.slice(0, -2);
+      return t === String(text || '') ? t : t.trim() + '…';
+    };
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#07130c'); grad.addColorStop(0.55, '#0b1f14'); grad.addColorStop(1, '#12261a');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(34,197,94,0.16)';
+    ctx.beginPath(); ctx.arc(940, 90, 300, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(60, 1280, 260, 0, Math.PI * 2); ctx.fill();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#22c55e';
+    ctx.font = '900 64px -apple-system, Helvetica, Arial, sans-serif';
+    ctx.fillText('SpotiGuess', W / 2, 118);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '850 76px -apple-system, Helvetica, Arial, sans-serif';
+    ctx.fillText(fit(data.title, 940), W / 2, 228);
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.font = '600 42px -apple-system, Helvetica, Arial, sans-serif';
+    ctx.fillText(fit(data.subtitle, 940), W / 2, 292);
+
+    if (data.kind === 'duo') {
+      ctx.fillStyle = '#facc15';
+      ctx.font = '900 72px -apple-system, Helvetica, Arial, sans-serif';
+      ctx.fillText(fit(data.headline, 940), W / 2, 420);
+      data.players.forEach((p, i) => {
+        const x = 80 + i * 480;
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(x, 510, 440, 540, 44); ctx.fill();
+        ctx.strokeStyle = p.color; ctx.lineWidth = 5; rr(x, 510, 440, 540, 44); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 52px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(fit(p.name, 380), x + 220, 640);
+        ctx.fillStyle = p.color;
+        ctx.font = '900 130px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(String(p.score), x + 220, 830);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.font = '650 42px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(`${p.guessed}/${p.total} indovinate`, x + 220, 945);
+      });
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 210px -apple-system, Helvetica, Arial, sans-serif';
+      ctx.fillText(String(data.score), W / 2, 540);
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '700 46px -apple-system, Helvetica, Arial, sans-serif';
+      ctx.fillText(data.maxScore ? `punti su ${data.maxScore}` : 'punti', W / 2, 610);
+      ctx.fillStyle = '#22c55e';
+      ctx.font = '850 56px -apple-system, Helvetica, Arial, sans-serif';
+      ctx.fillText(`${data.guessed}/${data.total} indovinate`, W / 2, 700);
+      if (data.kind === 'daily' && data.streak > 1) {
+        ctx.fillStyle = '#facc15';
+        ctx.font = '750 44px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(`Serie giornaliera: ${data.streak} giorni`, W / 2, 768);
+      }
+    }
+
+    if (data.kind === 'daily') {
+      // Solo quadratini colorati: nessun titolo, niente spoiler per chi deve ancora giocare.
+      const colors = ['#16a34a', '#22c55e', '#4ade80', '#facc15', '#fb923c', '#f87171'];
+      const cell = 128, gap = 22, cols = 5;
+      const startX = (W - (cols * cell + (cols - 1) * gap)) / 2;
+      const startY = data.streak > 1 ? 830 : 790;
+      data.history.slice(0, 10).forEach((h, i) => {
+        const x = startX + (i % cols) * (cell + gap);
+        const y = startY + Math.floor(i / cols) * (cell + gap);
+        ctx.fillStyle = h.guessed ? colors[Math.min(5, (h.attemptsUsed || 1) - 1)] : 'rgba(255,255,255,0.14)';
+        rr(x, y, cell, cell, 28); ctx.fill();
+        ctx.fillStyle = h.guessed && (h.attemptsUsed || 1) >= 4 ? '#1a1205' : '#ffffff';
+        ctx.font = '900 48px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(h.guessed ? String(h.points) : '✕', x + cell / 2, y + cell / 2 + 17);
+      });
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = '600 36px -apple-system, Helvetica, Arial, sans-serif';
+      ctx.fillText('Stesse canzoni per tutti, oggi. Tocca a te!', W / 2, startY + 2 * cell + gap + 70);
+    } else if (data.kind === 'solo') {
+      ctx.textAlign = 'left';
+      let y = 782;
+      data.history.slice(0, 10).forEach(h => {
+        ctx.fillStyle = h.guessed ? '#22c55e' : 'rgba(255,255,255,0.35)';
+        ctx.font = '900 40px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(h.guessed ? '✓' : '✕', 90, y);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 40px -apple-system, Helvetica, Arial, sans-serif';
+        ctx.fillText(fit(`${h.song.title} — ${h.song.artist}`, 690), 150, y);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillText(h.guessed ? `+${h.points}` : '0', 990, y);
+        ctx.textAlign = 'left';
+        y += 48;
+      });
+      ctx.textAlign = 'center';
+    }
+
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '650 38px -apple-system, Helvetica, Arial, sans-serif';
+    ctx.fillText('domcol05.github.io/SpotiGuess', W / 2, H - 56);
+    return canvas;
+  }
+
+  async shareResultImage() {
+    const data = this.resultImageData();
+    const canvas = this.drawResultImage(data);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) { if (data.kind === 'daily') this.shareText(this.dailySharePayload()); return; }
+    const file = new File([blob], 'spotiguess-risultato.png', { type: 'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] }); // solo foto, nessuna descrizione
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'spotiguess-risultato.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
   shareDailyResult() {
-    this.shareText(this.dailySharePayload());
+    this.shareResultImage();
   }
 
   shareCurrentResult() {
-    if (this.gameKind === 'daily') this.shareDailyResult();
+    this.shareResultImage();
   }
 
   renderSongsRecapList() {
