@@ -1078,6 +1078,9 @@ class SpotiGuessApp {
   // EVENT LISTENERS
   // ==========================================================================
   attachEvents() {
+    // Blocco zoom iOS: niente pinch né doppio tap, come un'app nativa.
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    document.addEventListener('dblclick', e => e.preventDefault());
     // Switch Modalità (Singolo vs 1 vs 1)
     this.dom.modeSoloBtn.addEventListener('click', () => this.setGameMode('solo'));
     this.dom.modeDuoBtn.addEventListener('click', () => this.setGameMode('duo'));

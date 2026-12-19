@@ -80,6 +80,8 @@
 }
 
 html {
+  /* Niente zoom da doppio tap o pinch: è un'app, non una pagina web. */
+  touch-action: manipulation;
   font-size: 16px;
   background-color: #e9edf0;
   font-family: var(--font-system);
@@ -90,6 +92,8 @@ html {
 }
 
 body {
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
   margin: 0;
   padding: 0;
   min-height: 100%;
