@@ -894,7 +894,7 @@ class SpotiGuessApp {
     };
 
     // Cache di tutte le canzoni note per l'autocomplete globale
-    this.allKnownTracks = this.buildAllTracksList();
+    this.allKnownTracks = Core.uniqueTracks([...this.buildAllTracksList(), ...Object.values(window.ARTIST_CATALOG || {}).flat()]);
 
     // Proprietà per la ricerca online in tempo reale (iTunes API)
     this.searchDebounceTimer = null;
@@ -2315,6 +2315,13 @@ class SpotiGuessApp {
   }
 
   async fetchArtistTracks(artist) {
+    const preloaded = (window.ARTIST_CATALOG || {})[artist];
+    if (preloaded && preloaded.length >= TOTAL_SONGS_PER_GAME) {
+      // Catalogo pre-scaricato: partenza immediata, niente attesa API.
+      const tracks = preloaded.map(t => ({ ...t, isDynamic: true }));
+      tracks.forEach(t => this.audioEngine.cache.set(t.id, { ...t }));
+      return Core.uniqueTracks(tracks);
+    }
     const candidates = [];
     const pushAppleTrack = (item) => {
       if (!item.previewUrl || !item.trackName) return;
