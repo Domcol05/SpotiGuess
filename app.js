@@ -2608,7 +2608,7 @@ class SpotiGuessApp {
     }
   }
 
-  renderMultipleChoices() {
+  async renderMultipleChoices() {
     const easy = this.currentSteps() && Core.DIFFICULTIES[this.gameKind === 'daily' && this.dailyScored ? 'normal' : this.difficulty].multipleChoice;
     this.dom.multipleChoiceBox.classList.toggle('hidden', !easy);
     this.dom.guessInputSection.classList.toggle('hidden', Boolean(easy));
@@ -2618,9 +2618,31 @@ class SpotiGuessApp {
       return;
     }
     const current = this.playlist[this.currentSongIndex];
-    const pool = Core.uniqueTracks([...(this.selectedCategory.tracks || []), ...this.allKnownTracks, ...this.reservePool])
-      .filter(t => Core.trackKey(t) !== Core.trackKey(current));
-    const distractors = this.shuffleArray(pool).slice(0, 3);
+    const songIndex = this.currentSongIndex;
+    // Facile: tutte e 4 le opzioni dello stesso artista, così conta il titolo.
+    const sameArtist = t => isArtistMatchGlobal(current.artist, t.artist)
+      && Core.trackKey(t) !== Core.trackKey(current)
+      && this.normalizeString(t.title) !== this.normalizeString(current.title);
+    let pool = Core.uniqueTracks([
+      ...(this.selectedCategory.tracks || []), ...this.playlist,
+      ...this.allKnownTracks, ...this.reservePool
+    ]).filter(sameArtist);
+    if (pool.length < 3) {
+      try {
+        const artistTracks = await this.fetchArtistTracks(current.artist);
+        if (songIndex !== this.currentSongIndex) return;
+        pool = Core.uniqueTracks([...pool, ...(artistTracks || [])]).filter(sameArtist);
+      } catch (e) { /* restano le opzioni locali */ }
+    }
+    let distractors = this.shuffleArray(pool).slice(0, 3);
+    if (distractors.length < 3) {
+      // Ripiego raro: artista con pochissimi brani noti.
+      const others = Core.uniqueTracks([...(this.selectedCategory.tracks || []), ...this.allKnownTracks])
+        .filter(t => Core.trackKey(t) !== Core.trackKey(current)
+          && !distractors.some(d => Core.trackKey(d) === Core.trackKey(t)));
+      distractors = [...distractors, ...this.shuffleArray(others).slice(0, 3 - distractors.length)];
+    }
+    if (songIndex !== this.currentSongIndex) return;
     this.currentChoices = this.shuffleArray([current, ...distractors]);
     this.dom.multipleChoiceBox.innerHTML = '';
     this.currentChoices.forEach(choice => {
