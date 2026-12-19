@@ -2275,7 +2275,7 @@ class SpotiGuessApp {
     const preloaded = (window.ARTIST_CATALOG || {})[artist];
     if (preloaded && preloaded.length >= TOTAL_SONGS_PER_GAME) {
       // Catalogo pre-scaricato: partenza immediata, niente attesa API.
-      const tracks = preloaded.map(t => ({ ...t, isDynamic: true }));
+      const tracks = preloaded.filter(t => isArtistMatchGlobal(artist, t.artist)).map(t => ({ ...t, isDynamic: true }));
       tracks.forEach(t => this.audioEngine.cache.set(t.id, { ...t }));
       return Core.uniqueTracks(tracks);
     }
@@ -3016,8 +3016,11 @@ class SpotiGuessApp {
     const player = this.getCurrentPlayer();
     const timeUsed = this.currentSteps()[this.currentAttempt - 1].label;
     const streakKey = player === 'solo' ? 'solo' : (player === 'player-a' ? 'a' : 'b');
-    this.streaks[streakKey] = guessed ? (this.streaks[streakKey] || 0) + 1 : 0;
-    const bonus = guessed ? Core.streakBonus(this.streaks[streakKey]) : 0;
+    // Serie e bonus solo per risposte giuste al primo tentativo:
+// sbagliare e poi correggere non deve premiare come un filotto.
+    const firstTry = guessed && this.currentAttempt === 1;
+    this.streaks[streakKey] = firstTry ? (this.streaks[streakKey] || 0) + 1 : 0;
+    const bonus = firstTry ? Core.streakBonus(this.streaks[streakKey]) : 0;
     const points = basePoints + bonus;
     this.markTrackPlayed(activeTrack);
 
@@ -3607,7 +3610,7 @@ class SpotiGuessApp {
           ${statusIcon}
           <span class="recap-track-text">${playerTag}${idx + 1}. ${this.escapeHTML(h.song.title)} - ${this.escapeHTML(h.song.artist)}</span>
         </div>
-        <div class="recap-track-pts">${h.guessed ? `+${h.points} pt` : '0 pt'}</div>
+        <div class="recap-track-pts">${h.guessed ? `+${h.points} pt${h.attemptsUsed > 1 ? ` · ${h.attemptsUsed} tentativi` : ''}` : '0 pt'}</div>
       `;
 
       this.dom.recapSongsList.appendChild(row);

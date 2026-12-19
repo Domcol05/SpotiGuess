@@ -1,15 +1,15 @@
 /* SpotiGuess service worker.
    Cache solo interfaccia: il gioco richiede rete per anteprime, ricerca e import.
    HTML network-first così gli aggiornamenti arrivano senza svuotare cache. */
-const CACHE = 'spotiguess-v1.1-20261219-12';
+const CACHE = 'spotiguess-v1.1-20261219-13';
 const SHELL = [
   './',
   './index.html',
-  './style.css?v=20261219-12',
-  './game-core.js?v=20261219-12',
-  './backend.js?v=20261219-12',
-  './artist-catalog.js?v=20261219-12',
-  './app.js?v=20261219-12',
+  './style.css?v=20261219-13',
+  './game-core.js?v=20261219-13',
+  './backend.js?v=20261219-13',
+  './artist-catalog.js?v=20261219-13',
+  './app.js?v=20261219-13',
   './manifest.webmanifest',
   './logo.jpg',
   './icon-192.png',
